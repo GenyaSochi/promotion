@@ -2,7 +2,7 @@
   <div class="services-page">
     <section id="services" class="hero">
       <div class="container">
-        <h1>Наши услуги</h1>
+        <h1>Услуги и цены</h1>
         <p class="subtitle">Полный спектр цифровых решений для вашего бизнеса</p>
       </div>
     </section>
@@ -24,6 +24,7 @@
               <NuxtLink :to="getServicePath(service)">{{ service.title }}</NuxtLink>
             </h2>
             <p>{{ service.description }}</p>
+            <p v-if="service.anchor" class="service-anchor">{{ service.anchor }}</p>
             <p v-if="service.slug === 'web-development'" class="service-extra-text">
               Разрабатываем сайты, которые превращают посетителей в клиентов. Мы знаем, как важна скорость работы и удобство интерфейса, поэтому создаем адаптивные решения, идеально отображающиеся на смартфонах, планшетах и ПК. Ваш сайт будет работать быстро, безопасно и стабильно, отражая статус вашего бренда.
             </p>
@@ -58,7 +59,7 @@
       <div class="container">
         <h2>Готовы начать проект?</h2>
         <p>Свяжитесь с нами, и мы обсудим ваши задачи</p>
-        <NuxtLink to="/#contact" class="btn-primary">Обсудить проект</NuxtLink>
+        <NuxtLink :to="{ path: '/', hash: '#contact' }" class="btn-primary">Обсудить проект</NuxtLink>
       </div>
     </section>
   </div>
@@ -319,5 +320,14 @@ useHead({
   .services-grid {
     grid-template-columns: 1fr;
   }
+}
+
+.service-anchor {
+  display: block;
+  margin-bottom: var(--spacing-md);
+  color: #06b6d4;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
 }
 </style>

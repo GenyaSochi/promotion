@@ -12,11 +12,11 @@
       <nav class="nav" :class="{ 'nav-open': isMenuOpen }">
         <NuxtLink to="/#hero" class="nav-link active" @click="closeMenu">Главная</NuxtLink>
         <NuxtLink to="/#services" class="nav-link" @click="closeMenu">Услуги</NuxtLink>
-        <NuxtLink to="/#contact" class="nav-link" @click="closeMenu">Контакты</NuxtLink>
+        <NuxtLink :to="{ path: '/', hash: '#contact' }" class="nav-link" @click="closeMenu">Контакты</NuxtLink>
       </nav>
 
       <button class="header-cta" @click="openContactModal">
-        Связаться
+        Оставить заявку
       </button>
 
       <button class="menu-toggle" @click="toggleMenu" aria-label="Меню" :class="{ 'active': isMenuOpen }">

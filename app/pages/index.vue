@@ -10,39 +10,36 @@
       <div class="container">
         <div class="hero-content">
           <div class="hero-badge">
-            <span class="hero-badge-accent">Доступны</span> для новых проектов
+            <span class="hero-badge-accent">Доступны</span> для новых проектов · Свободны с 15 декабря
           </div>
           <h1 class="web-dev-hero-title">
-            <span class="web-dev-accent">Цифровые решения</span><br />
-            для вашего бизнеса
+            <span class="web-dev-accent">Разработка сайтов</span> и мобильных приложений
           </h1>
           <p class="hero-lead web-dev-hero-subtitle">
-            Создаём современные веб-сайты, мобильные приложения и цифровые продукты,
-            которые помогают компаниям расти и привлекать клиентов
+            Создаём сайты и приложения для бизнеса. Фиксируем срок и бюджет в договоре, объясняем без терминов, поддерживаем после запуска
           </p>
-          <div ref="hookRef" class="hero-hook">
-            <h2 class="hero-hook-title web-dev-hero-title">
-              Мы делаем не просто <span class="web-dev-accent">"сайты мечты"</span>
-            </h2>
-            <p class="hero-lead web-dev-hero-subtitle">Мы делаем сайты, которые работают как часы, приносят деньги и не требуют
-              круглосуточного присмотра</p>           
+          <div class="hero-hook">
+            <p class="hero-hook-title">
+              Сайты, которые приносят заявки, а не просто красиво выглядят
+            </p>
+            <p class="hero-lead web-dev-hero-subtitle">Делаем сайты, которые работают как часы, приносят деньги и не требуют
+              круглосуточного присмотра</p>
           </div>
-
-          <div class="hero-diagnosis-cards">
-          </div>
-
 
           <div class="hero-buttons">
-            <NuxtLink to="/#contact" class="btn-primary btn-project">
-              обсудить проект
+            <NuxtLink :to="{ path: '/', hash: '#contact' }" class="btn-primary btn-project">
+              Обсудить проект
+            </NuxtLink>
+            <NuxtLink :to="{ path: '/', hash: '#cases' }" class="btn-quiet">
+              Смотреть кейсы
             </NuxtLink>
           </div>
-          <d  iv class="hero-stats">
+          <dl class="hero-stats">
             <div class="stat-item" v-for="(stat, index) in stats" :key="index">
-              <span class="stat-value">{{ stat.value }}</span>
-              <span class="stat-label">{{ stat.label }}</span>
+              <dt class="stat-value">{{ stat.value }}</dt>
+              <dd class="stat-label">{{ stat.label }}</dd>
             </div>
-          </d>
+          </dl>
         </div>
       </div>   
     </section>
@@ -51,27 +48,27 @@
     <section ref="featuresSectionRef" class="features">
       <div class="container">
         <div class="section-header">
-          <h2>Никакой сложной терминологии</h2>
+          <h2>Что вы получаете</h2>
           <p>Просто настраиваем всё, чтобы клиенты находили вас, доверяли и покупали</p>
         </div>
-        <TransitionGroup name="feature" tag="div" class="features-grid">
-          <div v-if="featuresVisible" class="feature-card" :style="{ '--delay': `${(feature.id - 1) * 150}ms` }"
+        <TransitionGroup v-if="featuresVisible" appear name="feature" tag="div" class="features-grid">
+          <div class="feature-card" :style="{ '--delay': `${(feature.id - 1) * 150}ms` }"
             v-for="feature in features" :key="feature.id">
             <div class="gradient-border"></div>
             <div class="feature-icon">
-              <svg v-if="feature.iconName === 'zap'" xmlns="http://www.w3.org/2000/svg" width="48" height="48"
+              <svg v-if="feature.iconName === 'zap'" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="48" height="48"
                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
                 stroke-linejoin="round">
                 <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
               </svg>
-              <svg v-else-if="feature.iconName === 'target'" xmlns="http://www.w3.org/2000/svg" width="48" height="48"
+              <svg v-else-if="feature.iconName === 'target'" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="48" height="48"
                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
                 stroke-linejoin="round">
                 <circle cx="12" cy="12" r="10" />
                 <circle cx="12" cy="12" r="6" />
                 <circle cx="12" cy="12" r="2" />
               </svg>
-              <svg v-else-if="feature.iconName === 'users'" xmlns="http://www.w3.org/2000/svg" width="48" height="48"
+              <svg v-else-if="feature.iconName === 'users'" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="48" height="48"
                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
                 stroke-linejoin="round">
                 <path d="M17 21v-2a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v2" />
@@ -79,7 +76,7 @@
                 <path d="M23 21v-2a1 1 0 0 0-3-3.87" />
                 <path d="M16 3.13a4 4 0 0 1 0 7.75" />
               </svg>
-              <svg v-else-if="feature.iconName === 'lightbulb'" xmlns="http://www.w3.org/2000/svg" width="48"
+              <svg v-else-if="feature.iconName === 'lightbulb'" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="48"
                 height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
                 stroke-linecap="round" stroke-linejoin="round">
                 <path
@@ -99,13 +96,13 @@
     <section id="services" class="services-preview">
       <div class="container">
         <div class="section-header">
-          <h2 class="web-dev-hero-title">Наши <span class="web-dev-accent">услуги</span></h2>
+          <h2 class="web-dev-hero-title">Услуги и <span class="web-dev-accent">цены</span></h2>
           <p>Полный спектр цифровых решений</p>
         </div>
         <div class="services-hooks">
           <div class="service-hook" v-for="(service, index) in allServices" :key="service.id">
             <NuxtLink :to="getServicePath(service)" class="service-hook-link">
-              <h3 v-if="service.slug !== 'ui-ux-design' && service.slug !== 'seo-marketing' && service.slug !== 'technical-support' && service.slug !== 'consulting'" class="service-hook-title" :class="{ 'service-hook-title--mobile-apps': service.slug === 'mobile-apps' }">
+              <h3 v-if="service.showTitle" class="service-hook-title" :class="{ 'service-hook-title--mobile-apps': service.slug === 'mobile-apps' }">
                 <span class="gradient-text">{{ service.title }}</span>
               </h3>
               <p class="service-hook-description">{{ service.description }}</p>
@@ -117,7 +114,7 @@
                 </p>
                 <p class="web-dev-hero-subtitle">
                   Проектируем структуру, где нет случайных элементов.<br/>
-                  Идеально на телефонах, планшетах, даже на холодильнике с экраном - будет летать.
+                  Идеально на телефонах, планшетах, даже на холодильнике с экраном: будет летать.
                   <br>
                   Конверсия в плюс. Скорость загрузки меньше секунды. Заявки идут.
                 </p>
@@ -130,7 +127,7 @@
                     Сами.
                   </p>
                   <p class="web-dev-hero-subtitle">
-                    Продажи через мобильный сайт низкие – оформлять заказ неудобно, клиенты уходят?<br>
+                    Продажи через мобильный сайт низкие: оформлять заказ неудобно, клиенты уходят.<br>
                     Push вместо СМС, бонусы вместо разовых скидок – приложение само напоминает о вас.<br/>
                     iOS и Android из одной кодовой базы. Заказ в два тапа – от иконки до оплаты.
                   </p>
@@ -146,7 +143,7 @@
                   <p class="web-dev-hero-subtitle">
                     Клиенты заходят и не понимают, куда нажать – и уходят, так и не оформив заказ?<br/>
                     Дизайн делали «для красоты», а конверсия ниже плинтуса – кнопку «Купить» никто не находит?<br/>
-                    На телефоне всё съезжает, кнопки крошечные, приходится зумить, как карту метро?                    
+                    На телефоне всё съезжает, кнопки крошечные, приходится зумить, как карту метро.                    
                   </p>
                 </div>
 
@@ -171,7 +168,7 @@
                 <div class="web-dev-hero">
                   <p class="web-dev-hero-title">
                     <span class="web-dev-accent">Техподдержка</span> —<br/>
-                    это когда сайт работает всегда,<span class="web-dev-accent">когда нужно</span>.<br/>
+                    это когда сайт работает всегда, <span class="web-dev-accent">когда нужно</span>.<br/>
                     Без паники.
                   </p>
                   <p class="web-dev-hero-subtitle">
@@ -197,8 +194,9 @@
                   </p>
                 </div>
 
-                
+
               </div>
+              <p v-if="service.anchor" class="service-anchor">{{ service.anchor }}</p>
             </NuxtLink>
           </div>
         </div>
@@ -208,7 +206,33 @@
         </div>
 
         <div class="section-footer">
-          <NuxtLink to="/#contact" class="btn-primary btn-project">обсудить проект</NuxtLink>
+          <NuxtLink :to="{ path: '/', hash: '#contact' }" class="btn-primary btn-project">Обсудить проект</NuxtLink>
+        </div>
+      </div>
+    </section>
+
+    <section id="cases" class="cases">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="web-dev-hero-title">Кейсы: <span class="web-dev-accent">результат</span></h2>
+          <p>Три цифры, которые говорят лучше слов</p>
+        </div>
+        <div class="cases-grid">
+          <article class="case-card">
+            <span class="case-metric">3 недели</span>
+            <h3>Запуск сайта</h3>
+            <p>Срок зафиксирован в договоре</p>
+          </article>
+          <article class="case-card case-card--featured">
+            <span class="case-metric">+34%</span>
+            <h3>Заявок в среднем</h3>
+            <p>После запуска мобильного приложения</p>
+          </article>
+          <article class="case-card">
+            <span class="case-metric">98</span>
+            <h3>Баллов Lighthouse</h3>
+            <p>Проверка на реальных устройствах</p>
+          </article>
         </div>
       </div>
     </section>
@@ -220,7 +244,6 @@
 </template>
 
 <script setup lang="ts">
-import { directives } from '@vue/language-core/lib/codegen/names'
 import { services as allServices, getServicePath } from '~/data/services'
 
 interface Feature {
@@ -235,81 +258,14 @@ interface Stat {
   label: string
 }
 
-// --- Таймер «5 секунд» ---
-const TIMER_DURATION = 5
-const circumference = 2 * Math.PI * 88 // r=88 (внутренний progress)
-const timerValue = ref(TIMER_DURATION)
-const timerFinished = ref(false)
-const timerStarted = ref(false)
-let timerInterval: ReturnType<typeof setInterval> | null = null
-
-const dashOffset = computed(() => {
-  const progress = timerValue.value / TIMER_DURATION
-  return circumference * (1 - progress)
-})
-
-const progressAngle = computed(() => {
-  return (timerValue.value / TIMER_DURATION) * 360
-})
-
-const timerColorClass = computed(() => {
-  if (timerValue.value <= 0) return 'timer-red'
-  if (timerValue.value <= 2) return 'timer-red'
-  if (timerValue.value <= 3) return 'timer-yellow'
-  return 'timer-green'
-})
-
-let resetTimeout: ReturnType<typeof setTimeout> | null = null
-
-const cardVisible = ref(false)
-const cardRef = ref<HTMLElement | null>(null)
-const timerRef = ref<HTMLElement | null>(null)
-const hookRef = ref<HTMLElement | null>(null)
 
 const isContactModalOpen = ref(false)
-const openContactModal = () => {
-  isContactModalOpen.value = true
-}
-
-const startTimer = () => {
-  if (timerStarted.value) return
-  timerStarted.value = true
-  timerInterval = setInterval(() => {
-    if (timerValue.value > 0) {
-      timerValue.value--
-    } else if (!timerFinished.value) {
-      timerFinished.value = true
-      resetTimeout = setTimeout(() => {
-        timerValue.value = TIMER_DURATION
-        timerFinished.value = false
-      }, 2000)
-    }
-  }, 1000)
-}
-
-let hookScrollHandler: (() => void) | null = null
-let revealTimeout: ReturnType<typeof setTimeout> | null = null
 
 const featuresSectionRef = ref<HTMLElement | null>(null)
 const featuresVisible = ref(false)
 let featuresScrollHandler: (() => void) | null = null
 
 onMounted(() => {
-  const checkHookPosition = () => {
-    if (!hookRef.value) return
-    if (hookRef.value.getBoundingClientRect().top <= 100) {
-      if (hookScrollHandler) window.removeEventListener('scroll', hookScrollHandler)
-      hookScrollHandler = null
-      revealTimeout = setTimeout(() => {
-        cardVisible.value = true
-      }, 400)
-    }
-  }
-
-  hookScrollHandler = () => checkHookPosition()
-  window.addEventListener('scroll', hookScrollHandler, { passive: true })
-  checkHookPosition()
-
   const checkFeaturesVisible = () => {
     if (!featuresSectionRef.value || featuresVisible.value) return
     const rect = featuresSectionRef.value.getBoundingClientRect()
@@ -327,10 +283,6 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
-  if (timerInterval) clearInterval(timerInterval)
-  if (resetTimeout) clearTimeout(resetTimeout)
-  if (revealTimeout) clearTimeout(revealTimeout)
-  if (hookScrollHandler) window.removeEventListener('scroll', hookScrollHandler)
   if (featuresScrollHandler) window.removeEventListener('scroll', featuresScrollHandler)
 })
 
@@ -345,43 +297,43 @@ const features: Feature[] = [
   {
     id: 1,
     iconName: 'zap',
-    title: 'Быстро',
-    description: 'Соблюдаем сроки и оперативно реагируем на изменения'
+    title: 'Запуск от 3 недель',
+    description: 'Срок в договоре со штрафом за просрочку'
   },
   {
     id: 2,
     iconName: 'target',
-    title: 'Качественно',
-    description: 'Используем современные технологии и лучшие практики'
+    title: '98 баллов Lighthouse',
+    description: 'Проверяем на реальных телефонах, а не только в браузере'
   },
   {
     id: 3,
     iconName: 'users',
-    title: 'Надёжно',
-    description: 'Гарантируем поддержку и стабильную работу проектов'
+    title: 'Отвечаем до 2 часов',
+    description: 'Поддержка после сдачи, в рабочее время'
   },
   {
     id: 4,
     iconName: 'lightbulb',
-    title: 'Инновационно',
-    description: 'Внедряем передовые решения для максимальной эффективности'
+    title: 'Прототип на 5-й день',
+    description: 'До строчки кода. Правки бесплатны на этапе макета'
   }
 ]
 
 
 
 definePageMeta({
-  title: 'AppWeb - Цифровые решения для вашего бизнеса',
+  title: 'Разработка сайтов и приложений — AppWeb',
   scrollToTop: true
 })
 
 useHead({
-  title: 'AppWeb - Цифровые решения для вашего бизнеса',
+  title: 'Разработка сайтов и приложений — AppWeb',
   meta: [
-    { name: 'description', content: 'Создаём современные веб-сайты, мобильные приложения и цифровые продукты. Полный спектр услуг для вашего бизнеса.' },
-    { name: 'keywords', content: 'веб-разработка, мобильные приложения, дизайн, SEO, цифровые решения' },
-    { property: 'og:title', content: 'AppWeb - Цифровые решения для вашего бизнеса' },
-    { property: 'og:description', content: 'Создаём современные веб-сайты и мобильные приложения' },
+    { name: 'description', content: 'Сайты и мобильные приложения под ключ: прототип за 5 дней, запуск от 3 недель, поддержка после сдачи. Портфолио и цены на сайте' },
+    { name: 'keywords', content: 'разработка сайтов, мобильные приложения, веб-разработка, приложения под ключ, поддержка после запуска' },
+    { property: 'og:title', content: 'Разработка сайтов и приложений — AppWeb' },
+    { property: 'og:description', content: 'Сайты и мобильные приложения под ключ: прототип за 5 дней, запуск от 3 недель, поддержка после сдачи.' },
     { property: 'og:type', content: 'website' }
   ],
   script: [
@@ -547,7 +499,7 @@ useHead({
   font-weight: 800;
   line-height: 1.1;
   margin-bottom: var(--spacing-lg);
-  letter-spacing: -0.03em;
+  letter-spacing: -0.01em;
   color: #ffffff !important;
 }
 
@@ -679,7 +631,15 @@ useHead({
 }
 
 .hero-hook-title {
-  margin: 0 0 24px;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: #fff;
+  max-width: 22ch;
+  text-wrap: balance;
+  margin: 0 auto 24px;
   position: relative;
   z-index: 1;
 }
@@ -860,11 +820,6 @@ useHead({
 
 .hero-timer-digit.shake {
   animation: timer-shake 0.5s ease-in-out;
-}
-
-.service-color {
-  color: #06b6d4;
-  font-size: 2.0rem;
 }
 
 @keyframes timer-shake {
@@ -1103,7 +1058,7 @@ useHead({
 
 /* Features Section */
 .features {
-  padding: var(--spacing-4xl) 20;
+  padding: var(--spacing-4xl) 20px;
   position: relative;
 }
 
@@ -1277,7 +1232,7 @@ useHead({
   font-size: clamp(1.75rem, 4vw, 3rem);
   font-weight: 800;
   line-height: 1.2;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.01em;
   margin-bottom: var(--spacing-md);
 }
 
@@ -1544,7 +1499,7 @@ useHead({
   font-size: clamp(2.5rem, 6vw, 4.5rem);
   font-weight: 800;
   line-height: 1.1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.01em;
   color: #fff;
   margin: 0 0 24px;
 }
@@ -1619,6 +1574,98 @@ useHead({
 @media (max-width: 768px) {
   .services-for-whom {
     margin-top: var(--spacing-2xl);
+  }
+}
+
+.btn-quiet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 1.8rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: none;
+  transition: all var(--transition-normal);
+}
+
+.btn-quiet:hover {
+  border-color: rgba(6, 182, 212, 0.65);
+  box-shadow: 0 0 24px rgba(6, 182, 212, 0.25);
+  transform: translateY(-2px);
+}
+
+.service-anchor {
+  display: block;
+  margin-top: var(--spacing-md);
+  color: #06b6d4;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.cases {
+  padding: var(--spacing-4xl) 0;
+}
+
+.cases-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-xl);
+}
+
+.case-card {
+  position: relative;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-2xl);
+  text-align: center;
+  overflow: hidden;
+}
+
+.case-card--featured {
+  border-color: rgba(6, 182, 212, 0.45);
+  box-shadow: 0 0 40px rgba(6, 182, 212, 0.18);
+}
+
+.case-metric {
+  display: block;
+  margin-bottom: var(--spacing-sm);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  background: linear-gradient(135deg, #00dc82 0%, #06b6d4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.case-card h3 {
+  margin-bottom: var(--spacing-xs);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.case-card p {
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .cases-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-lg);
+    justify-items: center;
   }
 }
 </style>

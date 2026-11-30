@@ -36,7 +36,7 @@
               <div class="gradient-border"></div>
               <h3>Готовы начать?</h3>
               <p>Обсудим ваш проект и предложим лучшее решение</p>
-              <NuxtLink to="/#contact" class="btn-primary">Обсудить проект</NuxtLink>
+              <NuxtLink :to="{ path: '/', hash: '#contact' }" class="btn-primary">Обсудить проект</NuxtLink>
             </div>
           </div>
         </div>

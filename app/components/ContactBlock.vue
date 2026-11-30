@@ -124,6 +124,11 @@
               <p v-if="submitMessage" :class="['submit-message', submitStatus]">
                 {{ submitMessage }}
               </p>
+
+              <p class="privacy-note">
+                Отправляя форму, вы принимаете
+                <NuxtLink to="/privacy">политику конфиденциальности</NuxtLink>
+              </p>
             </form>
           </div>
         </div>
@@ -520,5 +525,22 @@ useHead({
     grid-template-columns: 1fr;
     gap: var(--spacing-xl);
   }
+}
+
+.privacy-note {
+  margin-top: var(--spacing-md);
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.privacy-note a {
+  color: #06b6d4;
+  text-decoration: none;
+  cursor: none;
+}
+
+.privacy-note a:hover {
+  text-decoration: underline;
 }
 </style>

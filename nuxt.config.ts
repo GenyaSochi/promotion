@@ -36,11 +36,11 @@ export default defineNuxtConfig({
     baseURL: '/promotion/',
     buildAssetsDir: '/assets/',
     head: {
-      title: 'AppWeb - Цифровые решения для вашего бизнеса',
+      title: 'Разработка сайтов и приложений — AppWeb',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'description', content: 'Мы создаём качественные цифровые решения для вашего бизнеса' }
+        { name: 'description', content: 'Сайты и мобильные приложения под ключ: прототип за 5 дней, запуск от 3 недель, поддержка после сдачи.' }
       ],
       link: [
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }

@@ -4,7 +4,7 @@
       <div v-if="isOpen" class="modal-overlay" @click="handleClose">
         <div class="modal-container" @click.stop>
           <div class="modal-header">
-            <h2 class="modal-title">Связаться с нами</h2>
+            <h2 class="modal-title">Оставить заявку</h2>
             <button class="modal-close" @click="handleClose" aria-label="Закрыть">×</button>
           </div>
 
@@ -124,6 +124,11 @@
                   {{ submitMessage }}
                 </p>
               </Transition>
+
+              <p class="privacy-note">
+                Отправляя форму, вы принимаете
+                <NuxtLink to="/privacy">политику конфиденциальности</NuxtLink>
+              </p>
             </form>
           </div>
         </div>
@@ -582,5 +587,22 @@ const submitForm = async () => {
   .btn-submit {
     width: 100%;
   }
+}
+
+.privacy-note {
+  margin: 0.75rem 0 0;
+  color: var(--color-text-secondary);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.privacy-note a {
+  color: var(--color-primary);
+  text-decoration: none;
+  cursor: none;
+}
+
+.privacy-note a:hover {
+  text-decoration: underline;
 }
 </style>
