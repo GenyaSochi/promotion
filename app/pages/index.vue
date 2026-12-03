@@ -1504,6 +1504,10 @@ useHead({
   margin: 0 0 24px;
 }
 
+.hero h1.web-dev-hero-title {
+  font-family: 'Inter', "Inter Fallback: BlinkMacSystemFont", "Inter Fallback: Segoe UI", "Inter Fallback: Helvetica Neue", "Inter Fallback: Arial", "Inter Fallback: Noto Sans", system-ui, -apple-system, sans-serif;
+}
+
 .section-header h2.web-dev-hero-title {
   font-size: clamp(2.5rem, 6vw, 4.5rem);
 }

@@ -118,6 +118,7 @@ onUnmounted(() => {
 }
 
 .logo-sub {
+  font-family: 'Inter', "Inter Fallback: BlinkMacSystemFont", "Inter Fallback: Segoe UI", "Inter Fallback: Helvetica Neue", "Inter Fallback: Arial", "Inter Fallback: Noto Sans", system-ui, -apple-system, sans-serif;
   font-size: 0.75rem;
   background: linear-gradient(90deg, #06b6d4, #00dc82);
   -webkit-background-clip: text;
