@@ -182,7 +182,7 @@ onUnmounted(() => {
   background: linear-gradient(135deg, #00dc82, #00b36b);
   color: #0a0a0f;
   border: none;
-  border-radius: 999px;
+  border-radius: 5px;
   font-weight: 700;
   font-size: 0.9375rem;
   cursor: none;

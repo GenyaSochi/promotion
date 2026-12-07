@@ -19,8 +19,6 @@
             <div class="contact-item" v-for="item in contactItems" :key="item.id">
               <div class="contact-icon">
                 <svg v-if="item.iconName === 'email'" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                <svg v-else-if="item.iconName === 'phone'" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                <svg v-else-if="item.iconName === 'location'" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
                 <svg v-else-if="item.iconName === 'clock'" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
               </div>
               <div class="contact-details">
@@ -179,7 +177,7 @@ const submitForm = async () => {
   submitMessage.value = ''
 
   try {
-    const response = await $fetch('/api/contact', {
+    await $fetch('/api/contact', {
       method: 'POST',
       body: form.value
     })
@@ -187,7 +185,6 @@ const submitForm = async () => {
     submitMessage.value = 'Спасибо! Ваше сообщение отправлено. Мы свяжемся с вами в ближайшее время.'
     submitStatus.value = 'success'
 
-    // Очистка формы
     form.value = {
       name: '',
       email: '',
@@ -204,22 +201,10 @@ const submitForm = async () => {
     isSubmitting.value = false
   }
 
-  // Очистка сообщения через 5 секунд
   setTimeout(() => {
     submitMessage.value = ''
   }, 5000)
 }
-
-definePageMeta({
-  title: 'Контакты - AppWeb'
-})
-
-useHead({
-  title: 'Контакты - AppWeb',
-  meta: [
-    { name: 'description', content: 'Свяжитесь с нами для обсуждения вашего проекта' }
-  ]
-})
 </script>
 
 <style scoped>
@@ -363,7 +348,7 @@ useHead({
   align-items: center;
   padding: 10px 24px;
   border: 1px solid rgba(6, 182, 212, 0.5);
-  border-radius: 999px;
+  border-radius: 10px;
   color: #fff;
   font-weight: 600;
   transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
@@ -457,7 +442,7 @@ useHead({
   color: #07110d;
   padding: 14px 32px;
   border: none;
-  border-radius: 999px;
+  border-radius: 10px;
   font-size: 1rem;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   font-weight: 800;
@@ -490,34 +475,6 @@ useHead({
 
 .submit-message.error {
   color: #ef4444;
-}
-
-.map-section {
-  background: var(--color-bg-secondary);
-  padding: 5rem 0;
-  border-top: 1px solid var(--color-border);
-}
-
-.map-section h2 {
-  text-align: center;
-  font-size: 2rem;
-  margin-bottom: var(--spacing-md);
-  color: var(--color-text);
-}
-
-.map-address {
-  text-align: center;
-  color: var(--color-text-secondary);
-  font-size: 1.125rem;
-  margin-bottom: var(--spacing-xl);
-}
-
-.map-wrapper {
-  max-width: 800px;
-  margin: 0 auto;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: var(--shadow-lg);
 }
 
 @media (max-width: 768px) {

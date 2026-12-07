@@ -10,13 +10,12 @@
       <div class="container">
         <div class="hero-content">
           <div class="hero-badge">
-            <span class="hero-badge-accent">Доступны</span> для новых проектов · Свободны с 15 декабря
-          </div>
+            <span class="hero-badge-accent">Доступны</span> для новых проектов</div>
           <h1 class="web-dev-hero-title">
             <span class="web-dev-accent">Разработка сайтов</span> и мобильных приложений
           </h1>
           <p class="hero-lead web-dev-hero-subtitle">
-            Создаём сайты и приложения для бизнеса. Фиксируем срок и бюджет в договоре, объясняем без терминов, поддерживаем после запуска
+            Создаём сайты и приложения для бизнеса. Фиксируем срок и бюджет в договоре, объясняем без терминов, поддерживаем после запуска.
           </p>
           <div class="hero-hook">
             <p class="hero-hook-title">
@@ -220,18 +219,18 @@
         <div class="cases-grid">
           <article class="case-card">
             <span class="case-metric">3 недели</span>
-            <h3>Запуск сайта</h3>
-            <p>Срок зафиксирован в договоре</p>
+            <h3>Сайт готов к запуску</h3>
+            <p>Фиксируем срок в договоре: вы точно знаете дату, а мы отвечаем за результат</p>
           </article>
           <article class="case-card case-card--featured">
-            <span class="case-metric">+34%</span>
-            <h3>Заявок в среднем</h3>
-            <p>После запуска мобильного приложения</p>
+            <span class="case-metric">Мобильно</span>
+            <h3>Заявки с телефона</h3>
+            <p>После запуска приложения клиентам удобнее заказывать - конверсия выросла</p>
           </article>
           <article class="case-card">
-            <span class="case-metric">98</span>
-            <h3>Баллов Lighthouse</h3>
-            <p>Проверка на реальных устройствах</p>
+            <span class="case-metric">100%</span>
+            <h3>Управление личным кабинетом</h3>
+            <p>Меняйте тексты, фото и цены через удобную админку — без разработчика и ожидания</p>
           </article>
         </div>
       </div>
@@ -297,26 +296,26 @@ const features: Feature[] = [
   {
     id: 1,
     iconName: 'zap',
-    title: 'Запуск от 3 недель',
-    description: 'Срок в договоре со штрафом за просрочку'
+    title: 'Быстрый запуск',
+    description: 'Фиксируем дату запуска, срок в договоре и не сдвигаем дедлайн'
   },
   {
     id: 2,
     iconName: 'target',
-    title: '98 баллов Lighthouse',
-    description: 'Проверяем на реальных телефонах, а не только в браузере'
+    title: 'Оценка работы сайта',
+    description: 'Проверяем на точность работы, даём рекомендации'
   },
   {
     id: 3,
     iconName: 'users',
-    title: 'Отвечаем до 2 часов',
-    description: 'Поддержка после сдачи, в рабочее время'
+    title: 'На связи в рабочее время',
+    description: 'Поддержка после сдачи. Пишите - отвечаем в тот же день'
   },
   {
     id: 4,
     iconName: 'lightbulb',
-    title: 'Прототип на 5-й день',
-    description: 'До строчки кода. Правки бесплатны на этапе макета'
+    title: 'Макет за 5 дней',
+    description: 'До строчки кода. Правки бесплатны на этапе разработки'
   }
 ]
 
@@ -327,22 +326,22 @@ definePageMeta({
   scrollToTop: true
 })
 
-useHead({
-  title: 'Разработка сайтов и приложений — AppWeb',
-  meta: [
-    { name: 'description', content: 'Сайты и мобильные приложения под ключ: прототип за 5 дней, запуск от 3 недель, поддержка после сдачи. Портфолио и цены на сайте' },
-    { name: 'keywords', content: 'разработка сайтов, мобильные приложения, веб-разработка, приложения под ключ, поддержка после запуска' },
-    { property: 'og:title', content: 'Разработка сайтов и приложений — AppWeb' },
-    { property: 'og:description', content: 'Сайты и мобильные приложения под ключ: прототип за 5 дней, запуск от 3 недель, поддержка после сдачи.' },
-    { property: 'og:type', content: 'website' }
-  ],
-  script: [
-    {
-      innerHTML: `try{if('scrollRestoration'in history)history.scrollRestoration='manual';window.scrollTo(0,0)}catch(e){}`,
-      type: 'text/javascript'
-    }
-  ]
-})
+// useHead({
+//   title: 'Разработка сайтов и приложений — AppWeb',
+//   meta: [
+//     { name: 'description', content: 'Сайты и мобильные приложения под ключ: прототип за 5 дней, запуск от 3 недель, поддержка после сдачи. Портфолио и цены на сайте' },
+//     { name: 'keywords', content: 'разработка сайтов, мобильные приложения, веб-разработка, приложения под ключ, поддержка после запуска' },
+//     { property: 'og:title', content: 'Разработка сайтов и приложений — AppWeb' },
+//     { property: 'og:description', content: 'Сайты и мобильные приложения под ключ: прототип за 5 дней, запуск от 3 недель, поддержка после сдачи.' },
+//     { property: 'og:type', content: 'website' }
+//   ],
+//   script: [
+//     {
+//       innerHTML: `try{if('scrollRestoration'in history)history.scrollRestoration='manual';window.scrollTo(0,0)}catch(e){}`,
+//       type: 'text/javascript'
+//     }
+//   ]
+// })
 </script>
 
 <style scoped>
@@ -1586,7 +1585,7 @@ useHead({
   align-items: center;
   justify-content: center;
   padding: 0.9rem 1.8rem;
-  border-radius: 999px;
+  border-radius: 5px;
   border: 1px solid rgba(255, 255, 255, 0.18);
   color: #fff;
   font-weight: 600;

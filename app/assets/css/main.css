@@ -9,7 +9,7 @@
   background: linear-gradient(135deg, var(--color-primary) 0%, #00b36b 100%);
   color: #0a0a0f;
   padding: var(--spacing-md) var(--spacing-xl);
-  border-radius: var(--radius-full);
+  border-radius: 5px;
   font-weight: 700;
   font-size: 1rem;
   transition: all var(--transition-normal);
