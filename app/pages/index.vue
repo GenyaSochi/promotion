@@ -1072,7 +1072,8 @@ definePageMeta({
   text-align: center;
   padding: var(--spacing-2xl);
   background: var(--color-bg-card);
-  border: 1px solid var(--color-border);
+  border: 1px solid rgba(6, 182, 212, 0.45);
+  box-shadow: 0 0 40px rgba(6, 182, 212, 0.18);
   border-radius: var(--radius-xl);
   position: relative;
   overflow: hidden;
