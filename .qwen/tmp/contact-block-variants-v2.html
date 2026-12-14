@@ -1,0 +1,739 @@
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+.cb-v2 {
+font-family: 'Inter', system-ui, -apple-system, sans-serif;
+background: #0a0a0f;
+color: #fff;
+cursor: none;
+padding-bottom: 40px;
+}
+.cb-v2 .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.v-label {
+font-size: 0.875rem;
+font-weight: 600;
+text-transform: uppercase;
+letter-spacing: 0.15em;
+color: #06b6d4;
+margin-bottom: 12px;
+}
+.v-name {
+font-size: 1.25rem;
+font-weight: 800;
+color: rgba(255,255,255,0.85);
+margin-bottom: 32px;
+}
+.v-divider {
+height: 1px;
+background: linear-gradient(90deg, transparent, rgba(6,182,212,0.3), transparent);
+margin: 80px 0;
+}
+/* shared hero */
+.v-hero { padding: 5rem 0 3rem; }
+.v-hero-title {
+font-size: clamp(2.5rem, 6vw, 4.5rem);
+font-weight: 800;
+line-height: 1.1;
+letter-spacing: -0.03em;
+color: #fff;
+margin-bottom: 24px;
+}
+.v-hero-title .accent { color: #06b6d4; }
+.v-hero-subtitle {
+font-size: 1.125rem;
+font-weight: 400;
+line-height: 1.6;
+color: #fff;
+max-width: 760px;
+}
+.v-content { padding-bottom: 5rem; }
+
+/* ==================== VARIANT D: BENTO GRID ==================== */
+.d-bento {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+grid-auto-rows: minmax(120px, auto);
+gap: 16px;
+}
+.d-tile {
+background: linear-gradient(135deg, rgba(6,182,212,0.04), rgba(0,220,130,0.02));
+border: 1px solid rgba(255,255,255,0.06);
+border-radius: 20px;
+padding: 28px;
+transition: all 0.3s;
+cursor: none;
+position: relative;
+overflow: hidden;
+}
+.d-tile::before {
+content: '';
+position: absolute;
+inset: 0;
+background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(6,182,212,0.15), transparent 60%);
+opacity: 0;
+transition: opacity 0.4s;
+pointer-events: none;
+}
+.d-tile:hover { border-color: rgba(6,182,212,0.3); transform: translateY(-2px); }
+.d-tile:hover::before { opacity: 1; }
+.d-tile-intro { grid-column: span 4; padding: 36px 28px; }
+.d-tile-intro h2 {
+font-size: 1.75rem;
+font-weight: 800;
+letter-spacing: -0.03em;
+margin-bottom: 8px;
+}
+.d-tile-intro p { color: rgba(255,255,255,0.6); font-size: 1rem; }
+.d-tile-email { grid-column: span 2; }
+.d-tile-hours { grid-column: span 2; }
+.d-tile-social { grid-column: span 4; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.d-tile-label {
+font-size: 0.75rem;
+font-weight: 700;
+text-transform: uppercase;
+letter-spacing: 0.12em;
+color: #06b6d4;
+margin-bottom: 10px;
+display: block;
+}
+.d-tile-value {
+font-size: 1.5rem;
+font-weight: 600;
+color: #fff;
+text-decoration: none;
+line-height: 1.3;
+}
+.d-tile-value:hover { color: #00dc82; }
+.d-tile-sub { color: rgba(255,255,255,0.5); font-size: 0.9rem; margin-top: 4px; }
+.d-social-chip {
+padding: 10px 20px;
+border-radius: 50px;
+background: rgba(255,255,255,0.04);
+border: 1px solid rgba(255,255,255,0.1);
+color: #fff;
+font-weight: 600;
+font-size: 0.9rem;
+text-decoration: none;
+transition: all 0.2s;
+cursor: none;
+}
+.d-social-chip:hover {
+background: linear-gradient(135deg, #06b6d4, #00dc82);
+color: #07110d;
+border-color: transparent;
+box-shadow: 0 0 25px rgba(0,220,130,0.3);
+}
+.d-form-tile {
+grid-column: span 4;
+background: rgba(255,255,255,0.02);
+border: 1px solid rgba(6,182,212,0.15);
+border-radius: 24px;
+padding: 36px;
+}
+.d-form-tile h2 {
+font-size: 1.75rem;
+font-weight: 800;
+letter-spacing: -0.03em;
+margin-bottom: 24px;
+}
+.d-form-row {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 20px;
+}
+.d-form-group { margin-bottom: 20px; }
+.d-form-group label {
+display: block;
+font-size: 0.8rem;
+font-weight: 600;
+color: rgba(255,255,255,0.5);
+text-transform: uppercase;
+letter-spacing: 0.08em;
+margin-bottom: 8px;
+}
+.d-form-group input,
+.d-form-group select,
+.d-form-group textarea {
+width: 100%;
+padding: 14px 18px;
+background: rgba(255,255,255,0.04);
+border: 1px solid rgba(255,255,255,0.08);
+border-radius: 12px;
+font-size: 1rem;
+font-family: inherit;
+color: #fff;
+transition: border-color 0.2s, box-shadow 0.2s;
+}
+.d-form-group input:focus,
+.d-form-group select:focus,
+.d-form-group textarea:focus {
+outline: none;
+border-color: #06b6d4;
+box-shadow: 0 0 0 3px rgba(6,182,212,0.1);
+}
+.d-form-group textarea { resize: vertical; min-height: 110px; }
+.d-form-group input::placeholder,
+.d-form-group textarea::placeholder { color: rgba(255,255,255,0.25); }
+.d-form-group select option { background: #0a1520; }
+.d-checkbox {
+display: flex;
+align-items: flex-start;
+gap: 10px;
+font-size: 0.85rem;
+color: rgba(255,255,255,0.5);
+line-height: 1.5;
+margin: 8px 0 24px;
+cursor: none;
+}
+.d-checkbox input { accent-color: #06b6d4; width: 16px; height: 16px; margin-top: 2px; flex-shrink: 0; }
+.d-btn-submit {
+display: inline-flex;
+align-items: center;
+gap: 10px;
+padding: 16px 36px;
+background: linear-gradient(135deg, #06b6d4, #00dc82);
+border: none;
+border-radius: 50px;
+font-size: 1rem;
+font-weight: 700;
+color: #07110d;
+cursor: none;
+transition: transform 0.2s, box-shadow 0.2s;
+box-shadow: 0 0 30px rgba(6,182,212,0.25);
+font-family: inherit;
+}
+.d-btn-submit:hover {
+transform: translateY(-2px);
+box-shadow: 0 0 50px rgba(0,220,130,0.4);
+}
+
+/* ==================== VARIANT E: MINIMAL TYPE ==================== */
+.e-wrap {
+max-width: 900px;
+}
+.e-block {
+padding: 48px 0;
+border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.e-block:last-of-type { border-bottom: none; }
+.e-label {
+font-size: 0.75rem;
+font-weight: 600;
+text-transform: uppercase;
+letter-spacing: 0.2em;
+color: #06b6d4;
+margin-bottom: 28px;
+display: block;
+}
+.e-row {
+display: grid;
+grid-template-columns: 200px 1fr;
+align-items: baseline;
+gap: 40px;
+padding: 20px 0;
+transition: padding-left 0.3s;
+cursor: none;
+}
+.e-row:hover { padding-left: 12px; }
+.e-row-key {
+font-size: 1rem;
+font-weight: 500;
+color: rgba(255,255,255,0.5);
+}
+.e-row-value {
+font-size: clamp(1.5rem, 3vw, 2.25rem);
+font-weight: 700;
+letter-spacing: -0.02em;
+color: #fff;
+text-decoration: none;
+line-height: 1.2;
+}
+.e-row-value:hover {
+background: linear-gradient(135deg, #06b6d4, #00dc82);
+-webkit-background-clip: text;
+background-clip: text;
+-webkit-text-fill-color: transparent;
+}
+.e-socials {
+display: flex;
+gap: 32px;
+margin-top: 8px;
+}
+.e-social-link {
+font-size: 1.25rem;
+font-weight: 600;
+color: #fff;
+text-decoration: none;
+position: relative;
+transition: color 0.2s;
+cursor: none;
+}
+.e-social-link::after {
+content: '';
+position: absolute;
+left: 0; right: 0; bottom: -4px;
+height: 2px;
+background: linear-gradient(90deg, #06b6d4, #00dc82);
+transform: scaleX(0);
+transform-origin: left;
+transition: transform 0.3s;
+}
+.e-social-link:hover { color: #06b6d4; }
+.e-social-link:hover::after { transform: scaleX(1); }
+
+/* E form — minimal */
+.e-form { padding-top: 48px; }
+.e-form h2 {
+font-size: clamp(2rem, 4vw, 3rem);
+font-weight: 800;
+letter-spacing: -0.03em;
+margin-bottom: 40px;
+line-height: 1.1;
+}
+.e-field {
+margin-bottom: 36px;
+position: relative;
+}
+.e-field label {
+display: block;
+font-size: 0.75rem;
+font-weight: 600;
+text-transform: uppercase;
+letter-spacing: 0.2em;
+color: rgba(255,255,255,0.4);
+margin-bottom: 12px;
+}
+.e-field input,
+.e-field select,
+.e-field textarea {
+width: 100%;
+padding: 8px 0;
+background: transparent;
+border: none;
+border-bottom: 1px solid rgba(255,255,255,0.15);
+font-size: 1.5rem;
+font-weight: 500;
+font-family: inherit;
+color: #fff;
+transition: border-color 0.3s;
+}
+.e-field input:focus,
+.e-field select:focus,
+.e-field textarea:focus {
+outline: none;
+border-bottom-color: #06b6d4;
+}
+.e-field textarea { resize: vertical; min-height: 80px; }
+.e-field input::placeholder,
+.e-field textarea::placeholder { color: rgba(255,255,255,0.2); }
+.e-field select option { background: #0a1520; }
+.e-checkbox {
+display: flex;
+align-items: flex-start;
+gap: 10px;
+font-size: 0.85rem;
+color: rgba(255,255,255,0.5);
+line-height: 1.5;
+margin: 20px 0 36px;
+cursor: none;
+}
+.e-checkbox input { accent-color: #06b6d4; width: 16px; height: 16px; margin-top: 2px; flex-shrink: 0; }
+.e-btn-submit {
+display: inline-flex;
+align-items: center;
+gap: 14px;
+padding: 20px 0;
+background: transparent;
+border: none;
+font-size: 1.25rem;
+font-weight: 700;
+color: #fff;
+cursor: none;
+font-family: inherit;
+position: relative;
+}
+.e-btn-submit .arrow {
+display: inline-block;
+width: 40px;
+height: 1px;
+background: #06b6d4;
+position: relative;
+transition: width 0.3s;
+}
+.e-btn-submit .arrow::after {
+content: '';
+position: absolute;
+right: 0; top: -3px;
+width: 8px; height: 8px;
+border-top: 1px solid #06b6d4;
+border-right: 1px solid #06b6d4;
+transform: rotate(45deg);
+}
+.e-btn-submit:hover { color: #06b6d4; }
+.e-btn-submit:hover .arrow { width: 60px; }
+
+/* ==================== VARIANT F: SPLIT ASYMMETRIC ==================== */
+.f-grid {
+display: grid;
+grid-template-columns: 0.9fr 1.4fr;
+gap: 80px;
+align-items: start;
+}
+.f-info { position: sticky; top: 40px; }
+.f-eyebrow {
+font-size: 0.75rem;
+font-weight: 700;
+text-transform: uppercase;
+letter-spacing: 0.2em;
+color: #06b6d4;
+margin-bottom: 24px;
+}
+.f-info h2 {
+font-size: clamp(2rem, 4vw, 3rem);
+font-weight: 800;
+letter-spacing: -0.03em;
+line-height: 1.1;
+margin-bottom: 20px;
+}
+.f-info .info-text {
+font-size: 1.0625rem;
+line-height: 1.6;
+color: rgba(255,255,255,0.65);
+margin-bottom: 40px;
+}
+.f-contact-stack {
+display: flex;
+flex-direction: column;
+gap: 16px;
+margin-bottom: 40px;
+}
+.f-chip {
+display: flex;
+align-items: center;
+gap: 16px;
+padding: 18px 22px;
+background: rgba(255,255,255,0.02);
+border: 1px solid rgba(255,255,255,0.08);
+border-radius: 16px;
+text-decoration: none;
+color: #fff;
+transition: all 0.3s;
+cursor: none;
+}
+.f-chip:hover {
+border-color: rgba(6,182,212,0.4);
+background: rgba(6,182,212,0.04);
+transform: translateX(6px);
+}
+.f-chip-icon {
+width: 40px; height: 40px;
+border-radius: 12px;
+background: linear-gradient(135deg, rgba(6,182,212,0.2), rgba(0,220,130,0.1));
+display: flex;
+align-items: center;
+justify-content: center;
+color: #06b6d4;
+flex-shrink: 0;
+}
+.f-chip-icon svg { width: 18px; height: 18px; }
+.f-chip-text .chip-label {
+font-size: 0.75rem;
+color: rgba(255,255,255,0.5);
+text-transform: uppercase;
+letter-spacing: 0.1em;
+display: block;
+margin-bottom: 2px;
+}
+.f-chip-text .chip-value {
+font-size: 1.0625rem;
+font-weight: 600;
+}
+.f-socials {
+display: flex;
+gap: 10px;
+}
+.f-social-pill {
+padding: 12px 22px;
+border-radius: 50px;
+background: transparent;
+border: 1px solid rgba(6,182,212,0.3);
+color: #fff;
+font-weight: 600;
+font-size: 0.9rem;
+text-decoration: none;
+transition: all 0.2s;
+cursor: none;
+}
+.f-social-pill:hover {
+background: linear-gradient(135deg, #06b6d4, #00dc82);
+color: #07110d;
+border-color: transparent;
+box-shadow: 0 0 30px rgba(0,220,130,0.35);
+}
+
+/* F form */
+.f-form-wrap {
+background: linear-gradient(180deg, rgba(6,182,212,0.06), rgba(0,220,130,0.02));
+border: 1px solid rgba(6,182,212,0.18);
+border-radius: 24px;
+padding: 40px;
+position: relative;
+}
+.f-form-wrap::before {
+content: '';
+position: absolute;
+top: -1px; left: 40px; right: 40px;
+height: 1px;
+background: linear-gradient(90deg, transparent, #06b6d4, transparent);
+}
+.f-form-wrap h2 {
+font-size: 1.75rem;
+font-weight: 800;
+letter-spacing: -0.03em;
+margin-bottom: 8px;
+}
+.f-form-sub {
+color: rgba(255,255,255,0.55);
+font-size: 0.95rem;
+margin-bottom: 28px;
+}
+.f-form-row {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 18px;
+}
+.f-form-group { margin-bottom: 18px; }
+.f-form-group label {
+display: block;
+font-size: 0.8rem;
+font-weight: 600;
+color: rgba(255,255,255,0.6);
+margin-bottom: 8px;
+}
+.f-form-group input,
+.f-form-group select,
+.f-form-group textarea {
+width: 100%;
+padding: 14px 16px;
+background: rgba(10,10,15,0.5);
+border: 1px solid rgba(255,255,255,0.08);
+border-radius: 12px;
+font-size: 1rem;
+font-family: inherit;
+color: #fff;
+transition: border-color 0.2s, background 0.2s;
+}
+.f-form-group input:focus,
+.f-form-group select:focus,
+.f-form-group textarea:focus {
+outline: none;
+border-color: #06b6d4;
+background: rgba(6,182,212,0.04);
+}
+.f-form-group textarea { resize: vertical; min-height: 110px; }
+.f-form-group input::placeholder,
+.f-form-group textarea::placeholder { color: rgba(255,255,255,0.25); }
+.f-form-group select option { background: #0a1520; }
+.f-checkbox {
+display: flex;
+align-items: flex-start;
+gap: 10px;
+font-size: 0.85rem;
+color: rgba(255,255,255,0.5);
+line-height: 1.5;
+margin: 8px 0 24px;
+cursor: none;
+}
+.f-checkbox input { accent-color: #06b6d4; width: 16px; height: 16px; margin-top: 2px; flex-shrink: 0; }
+.f-btn-submit {
+width: 100%;
+padding: 18px;
+background: linear-gradient(135deg, #06b6d4, #00dc82);
+border: none;
+border-radius: 14px;
+font-size: 1.0625rem;
+font-weight: 700;
+color: #07110d;
+cursor: none;
+transition: all 0.2s;
+box-shadow: 0 0 40px rgba(6,182,212,0.25);
+font-family: inherit;
+}
+.f-btn-submit:hover {
+transform: translateY(-2px);
+box-shadow: 0 0 60px rgba(0,220,130,0.45);
+}
+.f-privacy {
+margin-top: 16px;
+font-size: 0.8rem;
+color: rgba(255,255,255,0.35);
+text-align: center;
+}
+.f-privacy a { color: #06b6d4; text-decoration: none; }
+
+@media (max-width: 768px) {
+.d-bento { grid-template-columns: repeat(2, 1fr); }
+.d-tile-intro, .d-tile-email, .d-tile-hours, .d-tile-social, .d-form-tile { grid-column: span 2; }
+.d-form-row { grid-template-columns: 1fr; }
+.e-row { grid-template-columns: 1fr; gap: 6px; }
+.f-grid { grid-template-columns: 1fr; gap: 48px; }
+.f-info { position: static; }
+.f-form-row { grid-template-columns: 1fr; }
+}
+</style>
+<div class="cb-v2">
+
+<!-- ==================== VARIANT D ==================== -->
+<section class="v-hero">
+<div class="container">
+<div class="v-label">Вариант D</div>
+<div class="v-name">Bento Grid — плиточная раскладка в стиле Apple/Linear</div>
+<h1 class="v-hero-title">Заказать <span class="accent">проект</span></h1>
+<p class="v-hero-subtitle">Свяжитесь с нами — мы всегда рады помочь</p>
+</div>
+</section>
+<section class="v-content">
+<div class="container">
+<div class="d-bento">
+<div class="d-tile d-tile-intro">
+<h2>Как с нами связаться</h2>
+<p>Заполните форму, и мы свяжемся с вами в ближайшее время</p>
+</div>
+<a href="mailto:promotion.w@yandex.ru" class="d-tile d-tile-email">
+<span class="d-tile-label">Email</span>
+<span class="d-tile-value">promotion.w@yandex.ru</span>
+<div class="d-tile-sub">Ответим в течение рабочего дня</div>
+</a>
+<div class="d-tile d-tile-hours">
+<span class="d-tile-label">Режим работы</span>
+<span class="d-tile-value">Пн–Пт: 9:00 – 18:00</span>
+<div class="d-tile-sub">Москва / GMT+3</div>
+</div>
+<div class="d-tile d-tile-social">
+<span class="d-tile-label" style="margin:0">Соцсети</span>
+<a href="#" class="d-social-chip">Telegram</a>
+<a href="#" class="d-social-chip">Max</a>
+</div>
+<div class="d-form-tile">
+<h2>Напишите нам</h2>
+<div class="d-form-row">
+<div class="d-form-group"><label>Ваше имя</label><input type="text" placeholder="Иван Иванов"></div>
+<div class="d-form-group"><label>Email</label><input type="email" placeholder="example@mail.ru"></div>
+</div>
+<div class="d-form-row">
+<div class="d-form-group"><label>Телефон</label><input type="tel" placeholder="+7 (999) 000-00-00"></div>
+<div class="d-form-group"><label>Интересующая услуга</label>
+<select><option>Выберите услугу</option><option>Веб-разработка</option><option>Мобильные приложения</option><option>UI/UX Дизайн</option><option>SEO и Маркетинг</option></select>
+</div>
+</div>
+<div class="d-form-group"><label>Сообщение</label><textarea placeholder="Расскажите о вашем проекте..."></textarea></div>
+<label class="d-checkbox"><input type="checkbox"><span>Я даю согласие на обработку персональных данных</span></label>
+<button class="d-btn-submit">Отправить сообщение →</button>
+</div>
+</div>
+</div>
+</section>
+
+<div class="v-divider"></div>
+
+<!-- ==================== VARIANT E ==================== -->
+<section class="v-hero">
+<div class="container">
+<div class="v-label">Вариант E</div>
+<div class="v-name">Minimal Type — типографический минимализм</div>
+<h1 class="v-hero-title">Заказать <span class="accent">проект</span></h1>
+<p class="v-hero-subtitle">Свяжитесь с нами — мы всегда рады помочь</p>
+</div>
+</section>
+<section class="v-content">
+<div class="container">
+<div class="e-wrap">
+<span class="e-label">Контакты</span>
+<div class="e-block">
+<a href="mailto:promotion.w@yandex.ru" class="e-row">
+<span class="e-row-key">Email</span>
+<span class="e-row-value">promotion.w@yandex.ru</span>
+</a>
+<div class="e-row">
+<span class="e-row-key">Часы</span>
+<span class="e-row-value">Пн–Пт, 9:00–18:00</span>
+</div>
+<div class="e-row">
+<span class="e-row-key">Соцсети</span>
+<div class="e-socials">
+<a href="#" class="e-social-link">Telegram</a>
+<a href="#" class="e-social-link">Max</a>
+</div>
+</div>
+</div>
+<div class="e-form">
+<h2>Расскажите<br>о проекте.</h2>
+<div class="e-field"><label>Ваше имя</label><input type="text" placeholder="Иван Иванов"></div>
+<div class="e-field"><label>Email</label><input type="email" placeholder="example@mail.ru"></div>
+<div class="e-field"><label>Телефон</label><input type="tel" placeholder="+7 (999) 000-00-00"></div>
+<div class="e-field"><label>Услуга</label>
+<select><option>Выберите услугу</option><option>Веб-разработка</option><option>Мобильные приложения</option><option>UI/UX Дизайн</option><option>SEO и Маркетинг</option></select>
+</div>
+<div class="e-field"><label>Сообщение</label><textarea placeholder="Расскажите о вашем проекте..."></textarea></div>
+<label class="e-checkbox"><input type="checkbox"><span>Я даю согласие на обработку персональных данных</span></label>
+<button class="e-btn-submit">Отправить сообщение <span class="arrow"></span></button>
+</div>
+</div>
+</div>
+</section>
+
+<div class="v-divider"></div>
+
+<!-- ==================== VARIANT F ==================== -->
+<section class="v-hero">
+<div class="container">
+<div class="v-label">Вариант F</div>
+<div class="v-name">Split Asymmetric — форма как главный элемент, контакты стеком слева</div>
+<h1 class="v-hero-title">Заказать <span class="accent">проект</span></h1>
+<p class="v-hero-subtitle">Свяжитесь с нами — мы всегда рады помочь</p>
+</div>
+</section>
+<section class="v-content">
+<div class="container">
+<div class="f-grid">
+<div class="f-info">
+<div class="f-eyebrow">Контакты</div>
+<h2>На связи каждый день</h2>
+<p class="info-text">Заполните форму — ответим в течение рабочего дня. Или напишите напрямую в удобный мессенджер.</p>
+<div class="f-contact-stack">
+<a href="mailto:promotion.w@yandex.ru" class="f-chip">
+<span class="f-chip-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
+<span class="f-chip-text"><span class="chip-label">Email</span><span class="chip-value">promotion.w@yandex.ru</span></span>
+</a>
+<div class="f-chip">
+<span class="f-chip-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+<span class="f-chip-text"><span class="chip-label">Режим</span><span class="chip-value">Пн–Пт: 9:00 – 18:00</span></span>
+</div>
+</div>
+<div class="f-socials">
+<a href="#" class="f-social-pill">Telegram</a>
+<a href="#" class="f-social-pill">Max</a>
+</div>
+</div>
+<div class="f-form-wrap">
+<h2>Напишите нам</h2>
+<p class="f-form-sub">Коротко о задаче — детально обсудим в переписке</p>
+<div class="f-form-row">
+<div class="f-form-group"><label>Ваше имя</label><input type="text" placeholder="Иван Иванов"></div>
+<div class="f-form-group"><label>Email</label><input type="email" placeholder="example@mail.ru"></div>
+</div>
+<div class="f-form-row">
+<div class="f-form-group"><label>Телефон</label><input type="tel" placeholder="+7 (999) 000-00-00"></div>
+<div class="f-form-group"><label>Услуга</label>
+<select><option>Выберите услугу</option><option>Веб-разработка</option><option>Мобильные приложения</option><option>UI/UX Дизайн</option><option>SEO и Маркетинг</option></select>
+</div>
+</div>
+<div class="f-form-group"><label>Сообщение</label><textarea placeholder="Расскажите о вашем проекте..."></textarea></div>
+<label class="f-checkbox"><input type="checkbox"><span>Я даю согласие на обработку персональных данных</span></label>
+<button class="f-btn-submit">Отправить сообщение</button>
+<p class="f-privacy">Отправляя форму, вы принимаете <a href="#">политику конфиденциальности</a></p>
+</div>
+</div>
+</div>
+</section>
+
+</div>

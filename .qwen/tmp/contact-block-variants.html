@@ -1,0 +1,859 @@
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+.cb-preview {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: #0a0a0f;
+  color: #fff;
+  cursor: none;
+  padding-bottom: 40px;
+}
+.cb-preview .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.variant-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #06b6d4;
+  margin-bottom: 12px;
+}
+.variant-name {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 32px;
+}
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(6,182,212,0.3), transparent);
+  margin: 80px 0;
+}
+
+/* ==================== VARIANT A: GLASS CARDS ==================== */
+.a-hero { padding: 5rem 0 3rem; }
+.a-hero-title {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: #fff;
+  margin-bottom: 24px;
+}
+.a-hero-title .accent { color: #06b6d4; }
+.a-hero-subtitle {
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #fff;
+  max-width: 760px;
+}
+.a-content { padding-bottom: 5rem; }
+.a-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 32px;
+}
+.a-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(6,182,212,0.15);
+  border-radius: 20px;
+  padding: 32px;
+  backdrop-filter: blur(20px);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.a-card:hover {
+  border-color: rgba(6,182,212,0.35);
+  box-shadow: 0 0 40px rgba(6,182,212,0.08);
+}
+.a-card h2 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+  color: #fff;
+}
+.a-card .info-text {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 28px;
+  line-height: 1.6;
+}
+.a-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.06);
+  transition: transform 0.2s, background 0.2s, border-color 0.2s;
+  cursor: none;
+}
+.a-contact-item:hover {
+  transform: translateX(4px);
+  background: rgba(6,182,212,0.05);
+  border-color: rgba(6,182,212,0.2);
+}
+.a-icon-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(6,182,212,0.15), rgba(0,220,130,0.1));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.a-icon-badge svg { width: 20px; height: 20px; color: #06b6d4; }
+.a-contact-item h3 { font-size: 0.875rem; color: rgba(255,255,255,0.5); font-weight: 500; margin-bottom: 2px; }
+.a-contact-item p, .a-contact-item a { font-size: 1rem; color: #fff; text-decoration: none; }
+.a-contact-item a:hover { color: #06b6d4; }
+.a-social { margin-top: 24px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.06); }
+.a-social h3 { font-size: 0.95rem; color: rgba(255,255,255,0.5); margin-bottom: 14px; font-weight: 500; }
+.a-social-links { display: flex; gap: 10px; }
+.a-social-link {
+  padding: 10px 22px;
+  border-radius: 50px;
+  background: rgba(6,182,212,0.1);
+  border: 1px solid rgba(6,182,212,0.25);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: all 0.2s;
+  cursor: none;
+}
+.a-social-link:hover {
+  background: linear-gradient(135deg, #06b6d4, #00dc82);
+  color: #07110d;
+  border-color: transparent;
+  box-shadow: 0 0 25px rgba(0,220,130,0.3);
+}
+.a-form-group { margin-bottom: 20px; }
+.a-form-group label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+.a-form-group input,
+.a-form-group select,
+.a-form-group textarea {
+  width: 100%;
+  padding: 14px 18px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.a-form-group input:focus,
+.a-form-group select:focus,
+.a-form-group textarea:focus {
+  outline: none;
+  border-color: #06b6d4;
+  box-shadow: 0 0 0 3px rgba(6,182,212,0.1);
+}
+.a-form-group textarea { resize: vertical; min-height: 110px; }
+.a-form-group input::placeholder,
+.a-form-group textarea::placeholder { color: rgba(255,255,255,0.25); }
+.a-form-group select option { background: #1a1a2e; }
+.a-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.5;
+  margin-bottom: 24px;
+  cursor: none;
+}
+.a-checkbox input { accent-color: #06b6d4; width: 16px; height: 16px; margin-top: 2px; flex-shrink: 0; }
+.a-btn-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 36px;
+  background: linear-gradient(135deg, #06b6d4, #00dc82);
+  border: none;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #07110d;
+  cursor: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 0 30px rgba(6,182,212,0.25);
+  font-family: inherit;
+}
+.a-btn-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 50px rgba(0,220,130,0.4);
+}
+.a-privacy {
+  margin-top: 16px;
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.35);
+}
+.a-privacy a { color: #06b6d4; text-decoration: none; }
+
+/* ==================== VARIANT B: TIMELINE FLOW ==================== */
+.b-hero { padding: 5rem 0 3rem; }
+.b-hero-title {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: #fff;
+  margin-bottom: 24px;
+}
+.b-hero-title .accent { color: #06b6d4; }
+.b-hero-subtitle {
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #fff;
+  max-width: 760px;
+}
+.b-content { padding-bottom: 5rem; }
+.b-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 60px;
+}
+.b-info h2 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+  color: #fff;
+}
+.b-info .info-text {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 36px;
+  line-height: 1.6;
+}
+.b-timeline { position: relative; padding-left: 32px; }
+.b-timeline::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, #06b6d4, #00dc82, rgba(0,220,130,0.1));
+  border-radius: 2px;
+}
+.b-timeline-item {
+  position: relative;
+  margin-bottom: 32px;
+  cursor: none;
+}
+.b-timeline-dot {
+  position: absolute;
+  left: -32px;
+  top: 4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #0a0a0f;
+  border: 3px solid #06b6d4;
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.b-timeline-item:hover .b-timeline-dot {
+  background: #06b6d4;
+  border-color: #00dc82;
+  box-shadow: 0 0 15px rgba(6,182,212,0.5);
+}
+.b-timeline-item h3 {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #06b6d4;
+  margin-bottom: 4px;
+}
+.b-timeline-item p,
+.b-timeline-item a {
+  font-size: 1.125rem;
+  color: #fff;
+  text-decoration: none;
+  line-height: 1.5;
+}
+.b-timeline-item a:hover { color: #00dc82; }
+.b-social {
+  margin-top: 40px;
+  padding-left: 32px;
+}
+.b-social h3 {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 14px;
+}
+.b-social-links { display: flex; gap: 12px; }
+.b-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: transparent;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: all 0.25s;
+  cursor: none;
+}
+.b-social-link::before {
+  content: '→';
+  color: #06b6d4;
+  transition: color 0.2s;
+}
+.b-social-link:hover {
+  border-color: #06b6d4;
+  background: rgba(6,182,212,0.08);
+  transform: translateX(4px);
+}
+.b-form h2 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin-bottom: 28px;
+  color: #fff;
+}
+.b-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.b-form-group {
+  margin-bottom: 24px;
+  position: relative;
+}
+.b-form-group label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 8px;
+}
+.b-form-group input,
+.b-form-group select,
+.b-form-group textarea {
+  width: 100%;
+  padding: 12px 0;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid rgba(255,255,255,0.12);
+  font-size: 1.125rem;
+  font-family: inherit;
+  color: #fff;
+  transition: border-color 0.3s;
+}
+.b-form-group input:focus,
+.b-form-group select:focus,
+.b-form-group textarea:focus {
+  outline: none;
+  border-bottom-color: #06b6d4;
+}
+.b-form-group textarea { resize: vertical; min-height: 100px; }
+.b-form-group input::placeholder,
+.b-form-group textarea::placeholder { color: rgba(255,255,255,0.2); }
+.b-form-group select option { background: #1a1a2e; }
+.b-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.5;
+  margin: 8px 0 28px;
+  cursor: none;
+}
+.b-checkbox input { accent-color: #06b6d4; width: 16px; height: 16px; margin-top: 2px; flex-shrink: 0; }
+.b-btn-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 40px;
+  background: transparent;
+  border: 2px solid #06b6d4;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  cursor: none;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+  font-family: inherit;
+}
+.b-btn-submit::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #06b6d4, #00dc82);
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: -1;
+}
+.b-btn-submit:hover {
+  color: #07110d;
+  border-color: transparent;
+  box-shadow: 0 0 40px rgba(0,220,130,0.3);
+}
+.b-btn-submit:hover::before { opacity: 1; }
+.b-privacy {
+  margin-top: 16px;
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.35);
+}
+.b-privacy a { color: #06b6d4; text-decoration: none; }
+
+/* ==================== VARIANT C: ACCENT LINES ==================== */
+.c-hero { padding: 5rem 0 3rem; }
+.c-hero-title {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: #fff;
+  margin-bottom: 24px;
+}
+.c-hero-title .accent { color: #06b6d4; }
+.c-hero-subtitle {
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #fff;
+  max-width: 760px;
+}
+.c-content { padding-bottom: 5rem; }
+.c-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 48px;
+}
+.c-info {
+  border-left: 3px solid;
+  border-image: linear-gradient(180deg, #06b6d4, #00dc82) 1;
+  padding-left: 28px;
+}
+.c-info h2 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+  color: #fff;
+}
+.c-info .info-text {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 32px;
+  line-height: 1.6;
+}
+.c-contact-item {
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  cursor: none;
+  transition: padding-left 0.2s;
+}
+.c-contact-item:hover { padding-left: 8px; }
+.c-contact-item:last-of-type { border-bottom: none; }
+.c-contact-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #06b6d4;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.c-contact-label svg { width: 14px; height: 14px; }
+.c-contact-value {
+  font-size: 1.125rem;
+  color: #fff;
+  text-decoration: none;
+  line-height: 1.5;
+}
+.c-contact-value:hover { color: #00dc82; }
+.c-social {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.c-social h3 {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 14px;
+}
+.c-social-links { display: flex; gap: 12px; }
+.c-social-link {
+  padding: 10px 24px;
+  border-radius: 10px;
+  border: 1px solid rgba(6,182,212,0.3);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: all 0.2s;
+  cursor: none;
+}
+.c-social-link:hover {
+  border-color: #00dc82;
+  box-shadow: 0 0 20px rgba(0,220,130,0.2);
+  transform: translateY(-2px);
+}
+.c-form-wrapper {
+  border-left: 3px solid;
+  border-image: linear-gradient(180deg, #00dc82, rgba(0,220,130,0.1)) 1;
+  padding-left: 28px;
+}
+.c-form h2 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin-bottom: 28px;
+  color: #fff;
+}
+.c-form-group { margin-bottom: 22px; }
+.c-form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 8px;
+}
+.c-form-group input,
+.c-form-group select,
+.c-form-group textarea {
+  width: 100%;
+  padding: 14px 20px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: #fff;
+  transition: border-color 0.2s, background 0.2s;
+}
+.c-form-group input:focus,
+.c-form-group select:focus,
+.c-form-group textarea:focus {
+  outline: none;
+  border-color: #06b6d4;
+  background: rgba(6,182,212,0.04);
+}
+.c-form-group textarea { resize: vertical; min-height: 110px; }
+.c-form-group input::placeholder,
+.c-form-group textarea::placeholder { color: rgba(255,255,255,0.2); }
+.c-form-group select option { background: #1a1a2e; }
+.c-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.5;
+  margin: 8px 0 28px;
+  cursor: none;
+}
+.c-checkbox input { accent-color: #06b6d4; width: 16px; height: 16px; margin-top: 2px; flex-shrink: 0; }
+.c-btn-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 36px;
+  background: linear-gradient(135deg, #06b6d4, #00dc82);
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #07110d;
+  cursor: none;
+  transition: all 0.2s;
+  box-shadow: 0 0 30px rgba(6,182,212,0.2);
+  font-family: inherit;
+}
+.c-btn-submit:hover {
+  transform: translateY(-2px);
+  color: #fff;
+  box-shadow: 0 0 50px rgba(0,220,130,0.35);
+}
+.c-privacy {
+  margin-top: 16px;
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.35);
+}
+.c-privacy a { color: #06b6d4; text-decoration: none; }
+
+@media (max-width: 768px) {
+  .a-grid, .b-grid, .c-grid { grid-template-columns: 1fr; gap: 32px; }
+  .b-form-row { grid-template-columns: 1fr; }
+}
+</style>
+
+<div class="cb-preview">
+
+<!-- ==================== VARIANT A ==================== -->
+<section class="a-hero">
+  <div class="container">
+    <div class="variant-label">Вариант A</div>
+    <div class="variant-name">Glass Cards — стеклянные панели с мягкими границами</div>
+    <h1 class="a-hero-title">Заказать <span class="accent">проект</span></h1>
+    <p class="a-hero-subtitle">Свяжитесь с нами — мы всегда рады помочь</p>
+  </div>
+</section>
+<section class="a-content">
+  <div class="container">
+    <div class="a-grid">
+      <div class="a-card">
+        <h2>Как с нами связаться</h2>
+        <p class="info-text">Заполните форму, и мы свяжемся с вами в ближайшее время</p>
+
+        <div class="a-contact-item">
+          <div class="a-icon-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </div>
+          <div>
+            <h3>Email</h3>
+            <a href="mailto:promotion.w@yandex.ru">promotion.w@yandex.ru</a>
+          </div>
+        </div>
+
+        <div class="a-contact-item">
+          <div class="a-icon-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <h3>Режим работы</h3>
+            <p>Пн-Пт: 9:00 - 18:00</p>
+          </div>
+        </div>
+
+        <div class="a-social">
+          <h3>Мы в соцсетях</h3>
+          <div class="a-social-links">
+            <a href="#" class="a-social-link">Telegram</a>
+            <a href="#" class="a-social-link">Max</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="a-card">
+        <h2>Напишите нам</h2>
+        <div class="a-form-group">
+          <label>Ваше имя</label>
+          <input type="text" placeholder="Иван Иванов">
+        </div>
+        <div class="a-form-group">
+          <label>Email</label>
+          <input type="email" placeholder="example@mail.ru">
+        </div>
+        <div class="a-form-group">
+          <label>Телефон</label>
+          <input type="tel" placeholder="+7 (999) 000-00-00">
+        </div>
+        <div class="a-form-group">
+          <label>Интересующая услуга</label>
+          <select>
+            <option>Выберите услугу</option>
+            <option>Веб-разработка</option>
+            <option>Мобильные приложения</option>
+            <option>UI/UX Дизайн</option>
+            <option>SEO и Маркетинг</option>
+          </select>
+        </div>
+        <div class="a-form-group">
+          <label>Сообщение</label>
+          <textarea placeholder="Расскажите о вашем проекте..."></textarea>
+        </div>
+        <label class="a-checkbox">
+          <input type="checkbox">
+          <span>Я даю согласие на обработку персональных данных</span>
+        </label>
+        <button type="button" class="a-btn-submit">Отправить сообщение</button>
+        <p class="a-privacy">Отправляя форму, вы принимаете <a href="#">политику конфиденциальности</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ==================== VARIANT B ==================== -->
+<section class="b-hero">
+  <div class="container">
+    <div class="variant-label">Вариант B</div>
+    <div class="variant-name">Timeline Flow — вертикальная лента с точками и анимированной кнопкой</div>
+    <h1 class="b-hero-title">Заказать <span class="accent">проект</span></h1>
+    <p class="b-hero-subtitle">Свяжитесь с нами — мы всегда рады помочь</p>
+  </div>
+</section>
+<section class="b-content">
+  <div class="container">
+    <div class="b-grid">
+      <div class="b-info">
+        <h2>Как с нами связаться</h2>
+        <p class="info-text">Заполните форму, и мы свяжемся с вами в ближайшее время</p>
+
+        <div class="b-timeline">
+          <div class="b-timeline-item">
+            <div class="b-timeline-dot"></div>
+            <h3>Email</h3>
+            <a href="mailto:promotion.w@yandex.ru">promotion.w@yandex.ru</a>
+          </div>
+          <div class="b-timeline-item">
+            <div class="b-timeline-dot"></div>
+            <h3>Режим работы</h3>
+            <p>Пн-Пт: 9:00 - 18:00</p>
+          </div>
+        </div>
+
+        <div class="b-social">
+          <h3>Мы в соцсетях</h3>
+          <div class="b-social-links">
+            <a href="#" class="b-social-link">Telegram</a>
+            <a href="#" class="b-social-link">Max</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="b-form">
+        <h2>Напишите нам</h2>
+        <div class="b-form-row">
+          <div class="b-form-group">
+            <label>Ваше имя</label>
+            <input type="text" placeholder="Иван Иванов">
+          </div>
+          <div class="b-form-group">
+            <label>Email</label>
+            <input type="email" placeholder="example@mail.ru">
+          </div>
+        </div>
+        <div class="b-form-row">
+          <div class="b-form-group">
+            <label>Телефон</label>
+            <input type="tel" placeholder="+7 (999) 000-00-00">
+          </div>
+          <div class="b-form-group">
+            <label>Интересующая услуга</label>
+            <select>
+              <option>Выберите услугу</option>
+              <option>Веб-разработка</option>
+              <option>Мобильные приложения</option>
+              <option>UI/UX Дизайн</option>
+              <option>SEO и Маркетинг</option>
+            </select>
+          </div>
+        </div>
+        <div class="b-form-group">
+          <label>Сообщение</label>
+          <textarea placeholder="Расскажите о вашем проекте..."></textarea>
+        </div>
+        <label class="b-checkbox">
+          <input type="checkbox">
+          <span>Я даю согласие на обработку персональных данных</span>
+        </label>
+        <button type="button" class="b-btn-submit">Отправить сообщение</button>
+        <p class="b-privacy">Отправляя форму, вы принимаете <a href="#">политику конфиденциальности</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ==================== VARIANT C ==================== -->
+<section class="c-hero">
+  <div class="container">
+    <div class="variant-label">Вариант C</div>
+    <div class="variant-name">Accent Lines — вертикальные градиентные линии с pill-инпутами</div>
+    <h1 class="c-hero-title">Заказать <span class="accent">проект</span></h1>
+    <p class="c-hero-subtitle">Свяжитесь с нами — мы всегда рады помочь</p>
+  </div>
+</section>
+<section class="c-content">
+  <div class="container">
+    <div class="c-grid">
+      <div class="c-info">
+        <h2>Как с нами связаться</h2>
+        <p class="info-text">Заполните форму, и мы свяжемся с вами в ближайшее время</p>
+
+        <div class="c-contact-item">
+          <div class="c-contact-label">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            Email
+          </div>
+          <a href="mailto:promotion.w@yandex.ru" class="c-contact-value">promotion.w@yandex.ru</a>
+        </div>
+
+        <div class="c-contact-item">
+          <div class="c-contact-label">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Режим работы
+          </div>
+          <p class="c-contact-value">Пн-Пт: 9:00 - 18:00</p>
+        </div>
+
+        <div class="c-social">
+          <h3>Мы в соцсетях</h3>
+          <div class="c-social-links">
+            <a href="#" class="c-social-link">Telegram</a>
+            <a href="#" class="c-social-link">Max</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="c-form-wrapper">
+        <form class="c-form">
+          <h2>Напишите нам</h2>
+          <div class="c-form-group">
+            <label>Ваше имя</label>
+            <input type="text" placeholder="Иван Иванов">
+          </div>
+          <div class="c-form-group">
+            <label>Email</label>
+            <input type="email" placeholder="example@mail.ru">
+          </div>
+          <div class="c-form-group">
+            <label>Телефон</label>
+            <input type="tel" placeholder="+7 (999) 000-00-00">
+          </div>
+          <div class="c-form-group">
+            <label>Интересующая услуга</label>
+            <select>
+              <option>Выберите услугу</option>
+              <option>Веб-разработка</option>
+              <option>Мобильные приложения</option>
+              <option>UI/UX Дизайн</option>
+              <option>SEO и Маркетинг</option>
+            </select>
+          </div>
+          <div class="c-form-group">
+            <label>Сообщение</label>
+            <textarea placeholder="Расскажите о вашем проекте..."></textarea>
+          </div>
+          <label class="c-checkbox">
+            <input type="checkbox">
+            <span>Я даю согласие на обработку персональных данных</span>
+          </label>
+          <button type="button" class="c-btn-submit">Отправить сообщение</button>
+          <p class="c-privacy">Отправляя форму, вы принимаете <a href="#">политику конфиденциальности</a></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>

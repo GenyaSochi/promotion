@@ -16,15 +16,14 @@
               Заполните форму, и мы свяжемся с вами в ближайшее время
             </p>
 
-            <div class="contact-item" v-for="item in contactItems" :key="item.id">
-              <div class="contact-icon">
-                <svg v-if="item.iconName === 'email'" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                <svg v-else-if="item.iconName === 'clock'" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              </div>
-              <div class="contact-details">
-                <h3>{{ item.title }}</h3>
-                <a v-if="item.href" :href="item.href" class="contact-link">{{ item.value }}</a>
-                <p v-else>{{ item.value }}</p>
+            <div class="timeline">
+              <div class="timeline-item" v-for="item in contactItems" :key="item.id">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                  <h3>{{ item.title }}</h3>
+                  <a v-if="item.href" :href="item.href" class="contact-link">{{ item.value }}</a>
+                  <p v-else>{{ item.value }}</p>
+                </div>
               </div>
             </div>
 
@@ -33,8 +32,8 @@
               <div class="social-links">
                 <a href="https://t.me/GenyaSochi" class="social-link" aria-label="Telegram" target="_blank" rel="noopener noreferrer">
                   <span>Telegram</span>
-                </a>           
-                <a href="https://max.ru/u/f9LHodD0cOI-TPMMpsfZv29lGZ9rHyGWIOQKmB4uCt1OOJsBt-3rhVcvLjA"  target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Max">
+                </a>
+                <a href="https://max.ru/u/f9LHodD0cOI-TPMMpsfZv29lGZ9rHyGWIOQKmB4uCt1OOJsBt-3rhVcvLjA" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Max">
                   <span>Max</span>
                 </a>
               </div>
@@ -45,49 +44,61 @@
             <form class="contact-form" @submit.prevent="submitForm">
               <h2>Напишите нам</h2>
 
-              <div class="form-group">
-                <label for="name">Ваше имя</label>
-                <input
-                  id="name"
-                  v-model="form.name"
-                  name="name"
-                  type="text"
-                  placeholder="Иван Иванов"
-                  required
-                />
-              </div>
-
-              <div class="form-group">
-                <label for="email">Email</label>
-                <input
-                  id="email"
-                  v-model="form.email"
-                  name="email"
-                  type="email"
-                  placeholder="example@mail.ru"
-                  required
-                />
-              </div>
-
-              <div class="form-group">
-                <label for="phone">Телефон</label>
-                <input
-                  id="phone"
-                  v-model="form.phone"
-                  name="phone"
-                  type="tel"
-                  placeholder="+7 (999) 000-00-00"
-                />
-              </div>
-
-              <div class="form-group">
-                <label for="service">Интересующая услуга</label>
-                <select id="service" v-model="form.service" name="service">
-                  <option value="">Выберите услугу</option>
-                  <option v-for="service in services" :key="service" :value="service">
-                    {{ service }}
-                  </option>
-                </select>
+              <div class="form-columns">
+                <div class="form-col form-col-contacts">
+                  <div class="form-group">
+                    <label for="name">Ваше имя</label>
+                    <input
+                      id="name"
+                      v-model="form.name"
+                      name="name"
+                      type="text"
+                      placeholder="Иван Иванов"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="email">Email</label>
+                    <input
+                      id="email"
+                      v-model="form.email"
+                      name="email"
+                      type="email"
+                      placeholder="example@mail.ru"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="phone">Телефон</label>
+                    <input
+                      id="phone"
+                      v-model="form.phone"
+                      name="phone"
+                      type="tel"
+                      placeholder="+7 (999) 000-00-00"
+                    />
+                  </div>
+                </div>
+                <div class="form-col form-col-service">
+                  <label>Интересующая услуга</label>
+                  <div class="service-chips">
+                    <label
+                      v-for="service in services"
+                      :key="service"
+                      class="service-chip"
+                      :class="{ active: form.service === service }"
+                    >
+                      <input
+                        type="radio"
+                        :value="service"
+                        v-model="form.service"
+                        name="service"
+                        class="service-chip-input"
+                      />
+                      {{ service }}
+                    </label>
+                  </div>
+                </div>
               </div>
 
               <div class="form-group">
@@ -132,7 +143,6 @@
         </div>
       </div>
     </section>
-
   </div>
 </template>
 
@@ -146,13 +156,13 @@ interface ContactItem {
 }
 
 const contactItems: ContactItem[] = [
-  { id: 1, iconName: 'email', title: 'Email', value: 'promotion.w@yandex.ru', href: 'mailto:promotion.w@yandex.ru' }, 
+  { id: 1, iconName: 'email', title: 'Email', value: 'promotion.w@yandex.ru', href: 'mailto:promotion.w@yandex.ru' },
   { id: 4, iconName: 'clock', title: 'Режим работы', value: 'Пн-Пт: 9:00 - 18:00' }
 ]
 
 const services = [
   'Веб-разработка',
-  'Мобильные приложения', 
+  'Мобильные приложения',
   'UI/UX Дизайн',
   'SEO и Маркетинг',
   'Техническая поддержка',
@@ -248,137 +258,189 @@ const submitForm = async () => {
 .contact-grid {
   display: grid;
   grid-template-columns: 1fr 1.5fr;
-  gap: 4rem;
+  gap: 60px;
 }
 
 .contact-info h2,
 .contact-form-wrapper h2 {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  font-size: 2rem;
+  font-size: 1.75rem;
   font-weight: 800;
   line-height: 1.2;
   letter-spacing: -0.03em;
   color: #fff;
-  margin: 0 0 var(--spacing-lg);
+  margin: 0 0 12px;
 }
 
 .info-text {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  font-size: 1.125rem;
-  line-height: 1.6;
-  color: var(--color-text-secondary);
-  margin-bottom: var(--spacing-xl);
-}
-
-.contact-item {
-  display: flex;
-  gap: var(--spacing-md);
-  margin-bottom: var(--spacing-lg);
-  padding: 0 0 var(--spacing-md);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  transition: transform var(--transition-fast);
-}
-
-.contact-item:hover {
-  transform: translateX(6px);
-}
-
-.contact-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  color: #06b6d4;
-  flex-shrink: 0;
-}
-
-.contact-item:hover .contact-icon {
-  color: #00dc82;
-}
-
-.contact-icon svg {
-  width: 24px;
-  height: 24px;
-}
-
-.contact-details h3 {
   font-size: 1rem;
-  color: var(--color-text);
-  margin-bottom: var(--spacing-xs);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 36px;
 }
 
-.contact-details p {
-  color: var(--color-text-secondary);
-  font-size: 0.95rem;
+/* Timeline */
+.timeline {
+  position: relative;
+  padding-left: 32px;
 }
 
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, #06b6d4, #00dc82, rgba(0, 220, 130, 0.1));
+  border-radius: 2px;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 32px;
+  cursor: none;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -32px;
+  top: 4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #0a0a0f;
+  border: 3px solid #06b6d4;
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.timeline-item:hover .timeline-dot {
+  background: #06b6d4;
+  border-color: #00dc82;
+  box-shadow: 0 0 15px rgba(6, 182, 212, 0.5);
+}
+
+.timeline-content h3 {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #06b6d4;
+  margin: 0 0 4px;
+}
+
+.timeline-content p,
 .contact-link {
-  color: var(--color-primary);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 1.125rem;
+  color: #fff;
   text-decoration: none;
-  font-size: 0.95rem;
-  transition: color var(--transition-fast);
+  line-height: 1.5;
+  margin: 0;
 }
 
 .contact-link:hover {
-  color: var(--color-primary-light);
-  text-decoration: underline;
+  color: #00dc82;
 }
 
+/* Social */
 .social-section {
-  margin-top: var(--spacing-xl);
-  padding-top: var(--spacing-xl);
-  border-top: 1px solid var(--color-border);
+  margin-top: 40px;
+  padding-left: 32px;
 }
 
 .social-section h3 {
-  font-size: 1.1rem;
-  margin-bottom: var(--spacing-md);
-  color: var(--color-text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.4);
+  margin: 0 0 14px;
 }
 
 .social-links {
   display: flex;
-  gap: var(--spacing-md);
+  gap: 12px;
   flex-wrap: wrap;
 }
 
 .social-link {
   display: inline-flex;
   align-items: center;
-  padding: 10px 24px;
-  border: 1px solid rgba(6, 182, 212, 0.5);
-  border-radius: 10px;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: transparent;
   color: #fff;
   font-weight: 600;
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: all 0.25s;
   cursor: none;
 }
 
+.social-link::before {
+  content: '→';
+  color: #06b6d4;
+  transition: color 0.2s;
+}
+
 .social-link:hover {
-  transform: translateY(-2px);
-  border-color: #00dc82;
-  box-shadow: 0 0 30px rgba(0, 220, 130, 0.25);
+  border-color: #06b6d4;
+  background: rgba(6, 182, 212, 0.08);
+  transform: translateX(4px);
 }
 
-.contact-form-wrapper {
-  position: relative;
-}
-
+/* Form */
 .contact-form {
   display: flex;
   flex-direction: column;
 }
 
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 24px;
+  align-items: start;
+}
+
+.form-col-contacts {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-col-service > label {
+  display: block;
+  margin-bottom: 12px;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.7);
+}
+
 .form-group {
-  margin-bottom: var(--spacing-lg);
+  margin-bottom: 24px;
+  position: relative;
 }
 
 .form-group label {
   display: block;
-  margin-bottom: var(--spacing-xs);
+  margin-bottom: 8px;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 0.9rem;
   font-weight: 500;
-  color: var(--color-text);
+  color: rgba(255, 255, 255, 0.7);
 }
 
 .form-group input,
@@ -386,47 +448,93 @@ const submitForm = async () => {
 .form-group textarea {
   width: 100%;
   padding: 12px 0;
-  border: 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.12);
   border-radius: 0;
   font-size: 1.125rem;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
-  background: transparent;
   color: #fff;
+  transition: border-color 0.3s;
 }
 
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
   outline: none;
-  border-color: #06b6d4;
-  box-shadow: 0 1px 0 #00dc82;
+  border-bottom-color: #06b6d4;
 }
 
 .form-group textarea {
   resize: vertical;
-  min-height: 120px;
+  min-height: 100px;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+/* Service chips */
+.service-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.service-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 20px;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+  font-weight: 500;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  transition: all 0.2s;
+  cursor: none;
+}
+
+.service-chip:hover {
+  border-color: rgba(6, 182, 212, 0.4);
+  color: #fff;
+}
+
+.service-chip.active {
+  border-color: #06b6d4;
+  background: rgba(6, 182, 212, 0.1);
+  color: #06b6d4;
+  font-weight: 600;
+}
+
+.service-chip-input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
 }
 
 .checkbox-group {
-  margin-bottom: var(--spacing-lg);
+  margin: 8px 0 28px;
 }
 
 .checkbox-label {
   display: flex;
   align-items: flex-start;
-  gap: var(--spacing-sm);
+  gap: 10px;
   cursor: none;
-  color: var(--color-text);
-  font-size: 0.95rem;
-  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.85rem;
+  line-height: 1.5;
 }
 
 .checkbox-label input[type="checkbox"] {
   flex-shrink: 0;
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   margin-top: 2px;
   cursor: none;
   accent-color: #06b6d4;
@@ -438,23 +546,27 @@ const submitForm = async () => {
 
 .btn-submit {
   align-self: flex-start;
-  background: linear-gradient(135deg, #06b6d4 0%, #00dc82 100%);
-  color: #07110d;
-  padding: 14px 32px;
-  border: none;
-  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 40px;
+  background: transparent;
+  border: 2px solid #06b6d4;
+  border-radius: 50px;
   font-size: 1rem;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  font-weight: 800;
+  font-weight: 700;
+  color: #fff;
   cursor: none;
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast), color var(--transition-fast);
-  box-shadow: 0 0 30px rgba(6, 182, 212, 0.25);
+  transition: color 0.3s, border-color 0.3s, box-shadow 0.3s, background 0.3s;
+  position: relative;
 }
 
 .btn-submit:hover:not(:disabled) {
-  transform: translateY(-3px);
-  color: #fff;
-  box-shadow: 0 0 50px rgba(0, 220, 130, 0.4);
+  color: #07110d;
+  border-color: transparent;
+  background: linear-gradient(135deg, #06b6d4, #00dc82);
+  box-shadow: 0 0 40px rgba(0, 220, 130, 0.3);
 }
 
 .btn-submit:disabled {
@@ -463,7 +575,7 @@ const submitForm = async () => {
 }
 
 .submit-message {
-  margin-top: var(--spacing-md);
+  margin-top: 16px;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   font-size: 1.125rem;
   font-weight: 500;
@@ -477,17 +589,10 @@ const submitForm = async () => {
   color: #ef4444;
 }
 
-@media (max-width: 768px) {
-  .contact-grid {
-    grid-template-columns: 1fr;
-    gap: var(--spacing-xl);
-  }
-}
-
 .privacy-note {
-  margin-top: var(--spacing-md);
-  color: var(--color-text-secondary);
-  font-size: 0.9rem;
+  margin-top: 16px;
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 0.8rem;
   line-height: 1.5;
 }
 
@@ -499,5 +604,21 @@ const submitForm = async () => {
 
 .privacy-note a:hover {
   text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .form-columns {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
 }
 </style>
