@@ -565,8 +565,8 @@ const submitForm = async () => {
 .btn-submit:hover:not(:disabled) {
   color: #07110d;
   border-color: transparent;
-  background: linear-gradient(135deg, #06b6d4, #00dc82);
-  box-shadow: 0 0 40px rgba(0, 220, 130, 0.3);
+  background: #06b6d4;
+  box-shadow: 0 0 40px rgba(6, 182, 212, 0.3);
 }
 
 .btn-submit:disabled {

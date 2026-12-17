@@ -106,8 +106,8 @@ onUnmounted(() => {
 
 .logo-icon {
   font-size: 1.5rem;
-  color: #06b6d4;
-  text-shadow: 0 0 25px rgba(6, 182, 212, 0.7);
+  color: #00dc82;
+  text-shadow: 0 0 25px rgba(0, 220, 130, 0.7);
 }
 
 .logo-text {
@@ -120,7 +120,7 @@ onUnmounted(() => {
 .logo-sub {
   font-family: 'Inter', "Inter Fallback: BlinkMacSystemFont", "Inter Fallback: Segoe UI", "Inter Fallback: Helvetica Neue", "Inter Fallback: Arial", "Inter Fallback: Noto Sans", system-ui, -apple-system, sans-serif;
   font-size: 0.75rem;
-  background: linear-gradient(90deg, #06b6d4, #00dc82);
+  background: linear-gradient(90deg, #00dc82, #00dc82);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -151,7 +151,7 @@ onUnmounted(() => {
   left: 50%;
   width: 0;
   height: 2px;
-  background: linear-gradient(90deg, #06b6d4, #00dc82);
+  background: linear-gradient(90deg, #00dc82, #00dc82);
   border-radius: 2px;
   transition: all 0.3s ease;
   transform: translateX(-50%);

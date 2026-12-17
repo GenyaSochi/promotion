@@ -207,7 +207,7 @@ useHead({
 
 .web-description {
   font-size: 1.25rem;
-  color: #06b6d4;
+  color: #00dc82;
   line-height: 1.8;
   max-width: 600px;
   margin: 0 auto var(--spacing-lg);

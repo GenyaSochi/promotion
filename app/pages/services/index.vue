@@ -325,7 +325,7 @@ useHead({
 .service-anchor {
   display: block;
   margin-bottom: var(--spacing-md);
-  color: #06b6d4;
+  color: #00dc82;
   font-size: 0.95rem;
   font-weight: 600;
   letter-spacing: 0.01em;

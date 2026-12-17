@@ -33,12 +33,6 @@
               Смотреть кейсы
             </NuxtLink>
           </div>
-          <dl class="hero-stats">
-            <div class="stat-item" v-for="(stat, index) in stats" :key="index">
-              <dt class="stat-value">{{ stat.value }}</dt>
-              <dd class="stat-label">{{ stat.label }}</dd>
-            </div>
-          </dl>
         </div>
       </div>   
     </section>
@@ -252,12 +246,6 @@ interface Feature {
   description: string
 }
 
-interface Stat {
-  value: string
-  label: string
-}
-
-
 const isContactModalOpen = ref(false)
 
 const featuresSectionRef = ref<HTMLElement | null>(null)
@@ -284,13 +272,6 @@ onMounted(() => {
 onUnmounted(() => {
   if (featuresScrollHandler) window.removeEventListener('scroll', featuresScrollHandler)
 })
-
-const stats: Stat[] = [
-  { value: '50+', label: 'Проектов' },
-  { value: '8 лет', label: 'Опыта' },
-  { value: '95%', label: 'Клиентов' },
-  { value: '365', label: 'Дней поддержки' }
-]
 
 const features: Feature[] = [
   {
@@ -370,7 +351,7 @@ definePageMeta({
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: linear-gradient(135deg, #06b6d4 0%, #00dc82 100%);
+  background: linear-gradient(135deg, #00dc82 0%, #00dc82 100%);
   color: #0a0a0f;
   padding: 8px 20px;
   border-radius: 999px;
@@ -379,7 +360,7 @@ definePageMeta({
   font-size: 0.9rem;
   cursor: none;
   transition: all 0.3s ease;
-  box-shadow: 0 2px 12px rgba(6, 182, 212, 0.3);
+  box-shadow: 0 2px 12px rgba(0, 220, 130, 0.3);
   position: relative;
   overflow: hidden;
 }
@@ -397,7 +378,7 @@ definePageMeta({
 
 .press:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 24px rgba(6, 182, 212, 0.5), 0 0 40px rgba(0, 220, 130, 0.2);
+  box-shadow: 0 4px 24px rgba(0, 220, 130, 0.5), 0 0 40px rgba(0, 220, 130, 0.2);
 }
 
 .press:hover::before {
@@ -486,7 +467,7 @@ definePageMeta({
 }
 
 .hero-badge-accent {
-  background: linear-gradient(135deg, #00dc82 0%, #06b6d4 100%);
+  background: linear-gradient(135deg, #00dc82 0%, #00dc82 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -541,8 +522,8 @@ definePageMeta({
 
 .hero-diagnosis-card {
   position: relative;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: #15151C;
+  border: 1px solid #25252E;
   border-radius: var(--radius-xl);
   padding: var(--spacing-xl);
   display: flex;
@@ -560,11 +541,9 @@ definePageMeta({
   border-radius: var(--radius-xl);
   padding: 1px;
   background: linear-gradient(135deg,
-      var(--color-primary),
-      var(--color-accent-purple),
-      var(--color-accent-pink),
-      var(--color-accent-cyan),
-      var(--color-primary));
+      #00DC82,
+      #A1A1AA,
+      #00DC82);
   background-size: 300% 300%;
   -webkit-mask:
     linear-gradient(#fff 0 0) content-box,
@@ -991,33 +970,6 @@ definePageMeta({
   margin-bottom: var(--spacing-3xl);
 }
 
-.hero-stats {
-  display: flex;
-  justify-content: center;
-  gap: var(--spacing-3xl);
-  flex-wrap: wrap;
-}
-
-.stat-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.stat-value {
-  font-size: 2.25rem;
-  font-weight: 800;
-  background: linear-gradient(135deg, var(--color-primary), var(--color-accent-cyan));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.stat-label {
-  font-size: 1rem;
-  color: var(--color-text-muted);
-}
-
 .scroll-indicator {
   position: absolute;
   bottom: -30px;
@@ -1056,8 +1008,7 @@ definePageMeta({
 }
 
 /* Features Section */
-.features {
-  padding: var(--spacing-4xl) 20px;
+.features { 
   position: relative;
 }
 
@@ -1071,9 +1022,9 @@ definePageMeta({
 .feature-card {
   text-align: center;
   padding: var(--spacing-2xl);
-  background: var(--color-bg-card);
-  border: 1px solid rgba(6, 182, 212, 0.45);
-  box-shadow: 0 0 40px rgba(6, 182, 212, 0.18);
+  background: #15151C;
+  border: 1px solid #00DC82;
+  box-shadow: 0 0 40px rgba(0, 220, 130, 0.18);
   border-radius: var(--radius-xl);
   position: relative;
   overflow: hidden;
@@ -1102,11 +1053,9 @@ definePageMeta({
   border-radius: var(--radius-xl);
   padding: 3px;
   background: linear-gradient(90deg,
-      var(--color-primary),
-      var(--color-accent-purple),
-      var(--color-accent-pink),
-      var(--color-accent-cyan),
-      var(--color-primary));
+      #00DC82,
+      #A1A1AA,
+      #00DC82);
   background-size: 300% 300%;
   -webkit-mask:
     linear-gradient(#fff 0 0) content-box,
@@ -1246,20 +1195,20 @@ definePageMeta({
   font-weight: 400;
   line-height: 1.7;
   letter-spacing: normal;
-  color: #06b6d4;
+  color: #00dc82;
   margin-bottom: 0;
 }
 
 .service-hook-title.service-hook-title--mobile-apps .gradient-text {
   background: none;
-  -webkit-text-fill-color: #06b6d4;
-  color: #06b6d4;
+  -webkit-text-fill-color: #00dc82;
+  color: #00dc82;
   text-shadow: none;
 }
 
 .service-hook-description {
   font-size: 1.25rem;
-  color: #06b6d4;
+  color: #00dc82;
   line-height: 1.7;
   margin-bottom: 0;
 }
@@ -1312,9 +1261,9 @@ definePageMeta({
 }
 
 .btn-project {
-  background: linear-gradient(135deg, #00dc82 0%, #06b6d4 100%);
+  background: linear-gradient(135deg, #00dc82 0%, #00dc82 100%);
   color: #0a0a0f;
-  box-shadow: 0 0 30px rgba(6, 182, 212, 0.4);
+  box-shadow: 0 0 30px rgba(0, 220, 130, 0.4);
 }
 
 .btn-project::before {
@@ -1323,7 +1272,7 @@ definePageMeta({
 
 .btn-project:hover {
   color: #fff;
-  box-shadow: 0 0 50px rgba(6, 182, 212, 0.6);
+  box-shadow: 0 0 50px rgba(0, 220, 130, 0.6);
 }
 
 /* Responsive */
@@ -1338,14 +1287,6 @@ definePageMeta({
 
   .hero-description {
     font-size: 1.125rem;
-  }
-
-  .hero-stats {
-    gap: var(--spacing-xl);
-  }
-
-  .stat-value {
-    font-size: 1.75rem;
   }
 
   .scroll-indicator {
@@ -1399,23 +1340,7 @@ definePageMeta({
     justify-content: center;
   }
 
-  .hero-stats {
-    gap: var(--spacing-lg);
-  }
-
-  .stat-item {
-    min-width: 70px;
-  }
-
-  .stat-value {
-    font-size: 1.5rem;
-  }
-
-  .stat-label {
-    font-size: 0.9375rem;
-  }
-
-  .features,
+  /* .features, */
   .services-preview {
     padding: var(--spacing-2xl) 0;
   }
@@ -1513,11 +1438,11 @@ definePageMeta({
 }
 
 .web-dev-hero-title .web-dev-accent {
-  color: #06b6d4;
+  color: #00dc82;
 }
 
 .hero .hero-title-gradient {
-  background: linear-gradient(135deg, #00dc82 0%, #06b6d4 100%);
+  background: linear-gradient(135deg, #00dc82 0%, #00dc82 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -1558,8 +1483,8 @@ definePageMeta({
   gap: 16px;
   margin-top: 24px;
   padding: 20px 24px;
-  background: linear-gradient(135deg, rgba(6, 182, 212, 0.08), rgba(0, 220, 130, 0.08));
-  border: 1px solid rgba(6, 182, 212, 0.2);
+  background: #15151C;
+  border: 1px solid #25252E;
   border-radius: 16px;
 }
 
@@ -1587,8 +1512,8 @@ definePageMeta({
   justify-content: center;
   padding: 0.9rem 1.8rem;
   border-radius: 5px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  color: #fff;
+  border: 1px solid #25252E;
+  color: #F5F5F7;
   font-weight: 600;
   text-decoration: none;
   cursor: none;
@@ -1596,15 +1521,15 @@ definePageMeta({
 }
 
 .btn-quiet:hover {
-  border-color: rgba(6, 182, 212, 0.65);
-  box-shadow: 0 0 24px rgba(6, 182, 212, 0.25);
+  border-color: #00DC82;
+  box-shadow: 0 0 24px rgba(0, 220, 130, 0.25);
   transform: translateY(-2px);
 }
 
 .service-anchor {
   display: block;
   margin-top: var(--spacing-md);
-  color: #06b6d4;
+  color: #00dc82;
   font-size: 1rem;
   font-weight: 600;
   letter-spacing: 0.01em;
@@ -1623,7 +1548,7 @@ definePageMeta({
 .case-card {
   position: relative;
   background: var(--color-bg-card);
-  border: 1px solid var(--color-border);
+  border: 1px solid #25252E;
   border-radius: var(--radius-xl);
   padding: var(--spacing-2xl);
   text-align: center;
@@ -1631,8 +1556,8 @@ definePageMeta({
 }
 
 .case-card--featured {
-  border-color: rgba(6, 182, 212, 0.45);
-  box-shadow: 0 0 40px rgba(6, 182, 212, 0.18);
+  border-color: #00DC82;
+  box-shadow: 0 0 40px rgba(0, 220, 130, 0.18);
 }
 
 .case-metric {
@@ -1640,7 +1565,7 @@ definePageMeta({
   margin-bottom: var(--spacing-sm);
   font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 800;
-  background: linear-gradient(135deg, #00dc82 0%, #06b6d4 100%);
+  background: linear-gradient(135deg, #00dc82 0%, #00dc82 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -1661,15 +1586,6 @@ definePageMeta({
 @media (max-width: 900px) {
   .cases-grid {
     grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 720px) {
-  .hero-stats {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--spacing-lg);
-    justify-items: center;
   }
 }
 </style>
