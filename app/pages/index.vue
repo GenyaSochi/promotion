@@ -9,32 +9,44 @@
       </div>
       <div class="container">
         <div class="hero-content">
-          <div class="hero-badge">
-            <span class="hero-badge-accent">Доступны</span> для новых проектов</div>
-          <h1 class="web-dev-hero-title">
-            <span class="web-dev-accent">Разработка сайтов</span> и мобильных приложений
-          </h1>
-          <p class="hero-lead web-dev-hero-subtitle">
-            Создаём сайты и приложения для бизнеса. Фиксируем срок и бюджет в договоре, объясняем без терминов, поддерживаем после запуска.
-          </p>
-          <div class="hero-hook">
-            <p class="hero-hook-title">
-              Сайты, которые приносят заявки, а не просто красиво выглядят
+          <div class="hero-text">
+            <div class="hero-badge">
+              <span class="badge-dot"></span>Доступны для новых проектов</div>
+            <h1 class="web-dev-hero-title hero-main-title">
+              <span class="web-dev-accent">Разработка сайтов</span><br/>
+              и мобильных приложений
+            </h1>
+            <p class="hero-lead web-dev-hero-subtitle">
+              Создаём сайты и приложения для бизнеса. Фиксируем срок и бюджет в договоре, объясняем без терминов, поддерживаем после запуска.
             </p>
-            <p class="hero-lead web-dev-hero-subtitle">Делаем сайты, которые работают как часы, приносят деньги и не требуют
-              круглосуточного присмотра</p>
+            <div class="hero-buttons">
+              <NuxtLink :to="{ path: '/', hash: '#contact' }" class="btn-primary btn-project">
+                Обсудить проект
+              </NuxtLink>
+              <NuxtLink :to="{ path: '/', hash: '#cases' }" class="btn-quiet">
+                Смотреть работы
+              </NuxtLink>
+            </div>
           </div>
-
-          <div class="hero-buttons">
-            <NuxtLink :to="{ path: '/', hash: '#contact' }" class="btn-primary btn-project">
-              Обсудить проект
-            </NuxtLink>
-            <NuxtLink :to="{ path: '/', hash: '#cases' }" class="btn-quiet">
-              Смотреть кейсы
-            </NuxtLink>
+          <div class="hero-image">
+            <div class="hero-image-glow"></div>
+            <img src="/appweb-hero-transparent.webp" alt="AppWeb — разработка сайтов и приложений" />
           </div>
         </div>
       </div>   
+    </section>
+
+    <!-- Hook Section (вынесен из hero) -->
+    <section class="hero-hook-section">
+      <div class="container">
+        <div class="hero-hook">
+          <p class="hero-hook-title">
+            Сайты, которые приносят заявки, а не просто красиво выглядят
+          </p>
+          <p class="hero-lead web-dev-hero-subtitle">Делаем сайты, которые работают как часы, приносят деньги и не требуют
+            круглосуточного присмотра</p>
+        </div>
+      </div>
     </section>
 
     <!-- Features Section -->
@@ -403,7 +415,7 @@ definePageMeta({
   justify-content: center;
   position: relative;
   overflow: visible;
-  padding: 140px 1.5rem 80px;
+  padding: 100px 3rem 60px;
   box-sizing: border-box;
 }
 
@@ -451,19 +463,74 @@ definePageMeta({
 .hero-content {
   position: relative;
   z-index: 10;
-  max-width: 1130px;
+  max-width: 1400px;
   margin: 0 auto;
-  text-align: center;
+  display: grid;
+  grid-template-columns: 53fr 47fr;
+  gap: 24px;
+  align-items: center;
+  text-align: left;
+}
+
+.hero-text {
+  min-width: 0;
+}
+
+.hero-image {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-image-glow {
+  position: absolute;
+  inset: -10%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 220, 130, 0.35) 0%, rgba(0, 220, 130, 0.08) 45%, transparent 70%);
+  filter: blur(40px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-image img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1200px;
+  height: auto;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  -webkit-mask-image: radial-gradient(ellipse 95% 90% at 50% 52%, #000 25%, rgba(0,0,0,0.75) 50%, rgba(0,0,0,0.3) 72%, transparent 92%);
+  mask-image: radial-gradient(ellipse 95% 90% at 50% 52%, #000 25%, rgba(0,0,0,0.75) 50%, rgba(0,0,0,0.3) 72%, transparent 92%);
 }
 
 .hero-badge {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  font-size: 1.125rem;
-  font-weight: 600;
+  font-size: 0.95rem;
+  font-weight: 500;
   line-height: 1.6;
-  color: #fff;
+  color: #B8BEC6;
   margin-bottom: var(--spacing-xl);
+  letter-spacing: 0.02em;
+}
+
+.badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #00dc82;
+  box-shadow: 0 0 8px rgba(0, 220, 130, 0.6);
+  animation: badge-pulse 2s ease-in-out infinite;
+}
+
+@keyframes badge-pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 8px rgba(0, 220, 130, 0.6); }
+  50% { opacity: 0.6; box-shadow: 0 0 4px rgba(0, 220, 130, 0.3); }
 }
 
 .hero-badge-accent {
@@ -475,12 +542,18 @@ definePageMeta({
 }
 
 .hero h1 {
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-size: clamp(2.75rem, 6.5vw, 5rem);
   font-weight: 800;
   line-height: 1.1;
   margin-bottom: var(--spacing-lg);
   letter-spacing: -0.01em;
   color: #ffffff !important;
+}
+
+.hero h1.hero-main-title {
+  font-size: clamp(36px, 4.5vw, 64px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
 }
 
 .hero-description {
@@ -495,15 +568,25 @@ definePageMeta({
 
 .hero-content .hero-lead {
   max-width: 760px;
-  margin-left: auto;
-  margin-right: auto;
-  margin-bottom: var(--spacing-2xl);
+  margin-bottom: 36px;
 }
 
 .hero-hook {
   max-width: 800px;
-  margin: 0 auto var(--spacing-xl);
-  text-align: center;
+  margin: 0 0 var(--spacing-xl);
+  text-align: left;
+}
+
+.hero-hook-section {
+  padding: var(--spacing-3xl) 0 var(--spacing-xl);
+  position: relative;
+  z-index: 1;
+}
+
+.hero-hook-section .hero-hook {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: left;
 }
 
 
@@ -925,6 +1008,32 @@ definePageMeta({
 }
 
 @media (max-width: 768px) {
+  .hero-content {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .hero-image {
+    order: 2;
+  }
+
+  .hero-image img {
+    max-width: 560px;
+  }
+
+  .hero-image-glow {
+    filter: blur(30px);
+  }
+
+  .hero h1.hero-main-title {
+    font-size: 2.25rem;
+    line-height: 1.1;
+  }
+
+  .hero-buttons {
+    justify-content: flex-start;
+  }
+
   .hero-hook {
     padding: var(--spacing-xl) var(--spacing-lg) var(--spacing-lg);
     margin: var(--spacing-lg) auto var(--spacing-xl);
@@ -965,7 +1074,7 @@ definePageMeta({
 .hero-buttons {
   display: flex;
   gap: var(--spacing-md);
-  justify-content: center;
+  justify-content: flex-start;
   flex-wrap: wrap;
   margin-bottom: var(--spacing-3xl);
 }
@@ -1263,7 +1372,7 @@ definePageMeta({
 .btn-project {
   background: linear-gradient(135deg, #00dc82 0%, #00dc82 100%);
   color: #0a0a0f;
-  box-shadow: 0 0 30px rgba(0, 220, 130, 0.4);
+  box-shadow: 0 0 10px rgba(0, 220, 130, 0.12);
 }
 
 .btn-project::before {
@@ -1272,7 +1381,7 @@ definePageMeta({
 
 .btn-project:hover {
   color: #fff;
-  box-shadow: 0 0 50px rgba(0, 220, 130, 0.6);
+  box-shadow: 0 0 17px rgba(0, 220, 130, 0.21);
 }
 
 /* Responsive */
@@ -1454,8 +1563,12 @@ definePageMeta({
   font-size: 1.125rem;
   font-weight: 400;
   line-height: 1.6;
-  color: white;
+  color: rgba(255, 255, 255, 0.75);
   margin: 0 0 16px;
+}
+
+.hero .hero-lead.web-dev-hero-subtitle {
+  color: #B8BEC6;
 }
 
 .web-dev-text {
@@ -1512,7 +1625,7 @@ definePageMeta({
   justify-content: center;
   padding: 0.9rem 1.8rem;
   border-radius: 5px;
-  border: 1px solid #25252E;
+  border: 1px solid #353C40;
   color: #F5F5F7;
   font-weight: 600;
   text-decoration: none;

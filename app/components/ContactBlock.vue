@@ -238,7 +238,7 @@ const submitForm = async () => {
 }
 
 .contact-accent {
-  color: #06b6d4;
+  color: #00dc82;
 }
 
 .contact-hero-subtitle {
@@ -293,7 +293,7 @@ const submitForm = async () => {
   top: 0;
   bottom: 0;
   width: 2px;
-  background: linear-gradient(180deg, #06b6d4, #00dc82, rgba(0, 220, 130, 0.1));
+  background: linear-gradient(180deg, #00dc82, #00dc82, rgba(0, 220, 130, 0.1));
   border-radius: 2px;
 }
 
@@ -311,14 +311,14 @@ const submitForm = async () => {
   height: 16px;
   border-radius: 50%;
   background: #0a0a0f;
-  border: 3px solid #06b6d4;
+  border: 3px solid #00dc82;
   transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
 
 .timeline-item:hover .timeline-dot {
-  background: #06b6d4;
+  background: #00dc82;
   border-color: #00dc82;
-  box-shadow: 0 0 15px rgba(6, 182, 212, 0.5);
+  box-shadow: 0 0 15px rgba(0, 220, 130, 0.5);
 }
 
 .timeline-content h3 {
@@ -327,7 +327,7 @@ const submitForm = async () => {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: #06b6d4;
+  color: #00dc82;
   margin: 0 0 4px;
 }
 
@@ -385,13 +385,13 @@ const submitForm = async () => {
 
 .social-link::before {
   content: '→';
-  color: #06b6d4;
+  color: #00dc82;
   transition: color 0.2s;
 }
 
 .social-link:hover {
-  border-color: #06b6d4;
-  background: rgba(6, 182, 212, 0.08);
+  border-color: #00dc82;
+  background: rgba(0, 220, 130, 0.08);
   transform: translateX(4px);
 }
 
@@ -462,7 +462,7 @@ const submitForm = async () => {
 .form-group select:focus,
 .form-group textarea:focus {
   outline: none;
-  border-bottom-color: #06b6d4;
+  border-bottom-color: #00dc82;
 }
 
 .form-group textarea {
@@ -498,14 +498,14 @@ const submitForm = async () => {
 }
 
 .service-chip:hover {
-  border-color: rgba(6, 182, 212, 0.4);
+  border-color: rgba(0, 220, 130, 0.4);
   color: #fff;
 }
 
 .service-chip.active {
-  border-color: #06b6d4;
-  background: rgba(6, 182, 212, 0.1);
-  color: #06b6d4;
+  border-color: #00dc82;
+  background: rgba(0, 220, 130, 0.1);
+  color: #00dc82;
   font-weight: 600;
 }
 
@@ -537,7 +537,7 @@ const submitForm = async () => {
   height: 16px;
   margin-top: 2px;
   cursor: none;
-  accent-color: #06b6d4;
+  accent-color: #00dc82;
 }
 
 .checkbox-text {
@@ -551,7 +551,7 @@ const submitForm = async () => {
   gap: 10px;
   padding: 16px 40px;
   background: transparent;
-  border: 2px solid #06b6d4;
+  border: 2px solid #00dc82;
   border-radius: 50px;
   font-size: 1rem;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -565,8 +565,8 @@ const submitForm = async () => {
 .btn-submit:hover:not(:disabled) {
   color: #07110d;
   border-color: transparent;
-  background: #06b6d4;
-  box-shadow: 0 0 40px rgba(6, 182, 212, 0.3);
+  background: #00dc82;
+  box-shadow: 0 0 40px rgba(0, 220, 130, 0.3);
 }
 
 .btn-submit:disabled {
@@ -597,7 +597,7 @@ const submitForm = async () => {
 }
 
 .privacy-note a {
-  color: #06b6d4;
+  color: #00dc82;
   text-decoration: none;
   cursor: none;
 }
