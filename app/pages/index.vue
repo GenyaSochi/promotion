@@ -43,8 +43,7 @@
           <p class="hero-hook-title">
             Сайты, которые приносят заявки, а не просто красиво выглядят
           </p>
-          <p class="hero-lead web-dev-hero-subtitle">Делаем сайты, которые работают как часы, приносят деньги и не требуют
-            круглосуточного присмотра</p>
+          <p class="hero-lead web-dev-hero-subtitle">Делаем сайты, которые работают как часы, приносят деньги и не требуют круглосуточного присмотра.</p>
         </div>
       </div>
     </section>
@@ -409,13 +408,13 @@ definePageMeta({
 
 /* Hero Section */
 .hero {
-  min-height: 100vh;
+  min-height: 80vh;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
   overflow: visible;
-  padding: 100px 3rem 60px;
+  padding: 100px 3rem 0px;
   box-sizing: border-box;
 }
 
@@ -572,13 +571,13 @@ definePageMeta({
 }
 
 .hero-hook {
-  max-width: 800px;
+  max-width: 100%;
   margin: 0 0 var(--spacing-xl);
   text-align: left;
 }
 
 .hero-hook-section {
-  padding: var(--spacing-3xl) 0 var(--spacing-xl);
+  /* padding: var(--spacing-3xl) 0 var(--spacing-xl); */
   position: relative;
   z-index: 1;
 }
@@ -586,7 +585,7 @@ definePageMeta({
 .hero-hook-section .hero-hook {
   max-width: 900px;
   margin: 0 auto;
-  text-align: left;
+  text-align: center;
 }
 
 
@@ -693,16 +692,23 @@ definePageMeta({
 
 .hero-hook-title {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-size: clamp(1.5rem, 3.5vw, 2.25rem);
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: -0.01em;
   color: #fff;
-  max-width: 22ch;
+  max-width: 900px;
   text-wrap: balance;
+  text-align: center;
   margin: 0 auto 24px;
   position: relative;
   z-index: 1;
+}
+
+.hero-hook .hero-lead.web-dev-hero-subtitle {
+  max-width: 900px;
+  text-wrap: balance;
+  margin: 0 auto 16px;
 }
 
 /* ── Slide-in card animation (Vue Transition) ── */
@@ -1035,7 +1041,7 @@ definePageMeta({
   }
 
   .hero-hook {
-    padding: var(--spacing-xl) var(--spacing-lg) var(--spacing-lg);
+    /* padding: var(--spacing-xl) var(--spacing-lg) var(--spacing-lg); */
     margin: var(--spacing-lg) auto var(--spacing-xl);
   }
 
@@ -1058,9 +1064,9 @@ definePageMeta({
 }
 
 @media (max-width: 380px) {
-  .hero-hook {
+  /* .hero-hook {
     padding: var(--spacing-lg) var(--spacing-md) var(--spacing-md);
-  }
+  } */
 
   .hero-hook-title {
     font-size: 1.25rem;
@@ -1130,11 +1136,11 @@ definePageMeta({
 /* Feature Cards */
 .feature-card {
   text-align: center;
-  padding: var(--spacing-2xl);
+  padding: var(--spacing-lg) var(--spacing-md);
   background: #15151C;
-  border: 1px solid #00DC82;
-  box-shadow: 0 0 40px rgba(0, 220, 130, 0.18);
-  border-radius: var(--radius-xl);
+  border: 1px solid #25252E;
+  box-shadow: 0 0 16px rgba(0, 220, 130, 0.08);
+  border-radius: 18px;
   position: relative;
   overflow: hidden;
 }
@@ -1254,7 +1260,7 @@ definePageMeta({
 .services-hooks {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-4xl);
+  gap: var(--spacing-2xl);
 }
 
 .service-hook {
