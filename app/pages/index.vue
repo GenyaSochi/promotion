@@ -105,7 +105,7 @@
         </div>
         <div class="services-hooks">
           <div class="service-hook" v-for="(service, index) in allServices" :key="service.id">
-            <NuxtLink :to="getServicePath(service)" class="service-hook-link">
+            <div class="service-hook-link">
               <h3 v-if="service.showTitle" class="service-hook-title" :class="{ 'service-hook-title--mobile-apps': service.slug === 'mobile-apps' }">
                 <span class="gradient-text">{{ service.title }}</span>
               </h3>
@@ -201,7 +201,7 @@
 
               </div>
               <p v-if="service.anchor" class="service-anchor">{{ service.anchor }}</p>
-            </NuxtLink>
+            </div>
           </div>
         </div>
         <div class="services-for-whom">
@@ -248,7 +248,7 @@
 </template>
 
 <script setup lang="ts">
-import { services as allServices, getServicePath } from '~/data/services'
+import { services as allServices } from '~/data/services'
 
 interface Feature {
   id: number
@@ -1270,13 +1270,6 @@ definePageMeta({
 
 .service-hook-link {
   display: block;
-  text-decoration: none;
-  color: inherit;
-  transition: transform var(--transition-normal);
-}
-
-.service-hook-link:hover {
-  transform: translateY(-4px);
 }
 
 .service-hook-number {
