@@ -222,12 +222,12 @@ const submitForm = async () => {
   max-width: 500px;
   max-height: calc(100vh - 3rem);
   background: var(--color-bg-card);
-  border: 1px solid var(--color-border);
+  border: 1px solid rgba(0, 220, 130, 0.35);
   border-radius: var(--radius-lg);
-  box-shadow: 
+  box-shadow:
     var(--shadow-xl),
-    0 0 60px rgba(0, 220, 130, 0.15),
-    0 0 100px rgba(139, 92, 246, 0.1);
+    0 0 26px rgba(0, 220, 130, 0.22),
+    0 0 70px rgba(0, 168, 98, 0.16);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -241,11 +241,11 @@ const submitForm = async () => {
   padding: 2px;
   background: linear-gradient(
     135deg,
+    var(--color-primary-dark),
     var(--color-primary),
-    var(--color-accent-purple),
-    var(--color-accent-pink),
-    var(--color-accent-cyan),
-    var(--color-primary)
+    var(--color-primary-light),
+    var(--color-primary),
+    var(--color-primary-dark)
   );
   background-size: 400% 400%;
   -webkit-mask:
@@ -255,7 +255,7 @@ const submitForm = async () => {
   mask-composite: exclude;
   pointer-events: none;
   animation: gradient-rotate 6s ease infinite;
-  opacity: 0.5;
+  opacity: 0.75;
 }
 
 @keyframes gradient-rotate {
