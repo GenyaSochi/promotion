@@ -1,5 +1,5 @@
 <template>
-  <div class="custom-cursor">
+  <div class="custom-cursor" :class="{ visible: cursorVisible }" aria-hidden="true">
     <div class="cursor-dot" :style="cursorStyle"></div>
     <div class="cursor-outline" :style="cursorOutlineStyle"></div>
   </div>
@@ -8,6 +8,8 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted, computed } from 'vue'
 
+const cursorVisible = ref(false)
+let animationFrame = 0
 const cursorX = ref(0)
 const cursorY = ref(0)
 const outlineX = ref(0)
@@ -31,6 +33,11 @@ const cursorOutlineStyle = computed(() => ({
 }))
 
 const handleMouseMove = (e: MouseEvent) => {
+  if (!cursorVisible.value) {
+    outlineX.value = e.clientX
+    outlineY.value = e.clientY
+  }
+  cursorVisible.value = true
   cursorX.value = e.clientX
   cursorY.value = e.clientY
 }
@@ -47,14 +54,14 @@ const handleMouseOver = (e: MouseEvent) => {
 const animateOutline = () => {
   outlineX.value += (cursorX.value - outlineX.value) * 0.15
   outlineY.value += (cursorY.value - outlineY.value) * 0.15
-  requestAnimationFrame(animateOutline)
+  animationFrame = requestAnimationFrame(animateOutline)
 }
 
 onMounted(() => {
   // Проверка на мобильные устройства
   const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0
   
-  if (!isTouchDevice) {
+  if (!isTouchDevice && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     window.addEventListener('mousemove', handleMouseMove)
     window.addEventListener('mouseover', handleMouseOver)
     animateOutline()
@@ -66,6 +73,7 @@ onUnmounted(() => {
   window.removeEventListener('mousemove', handleMouseMove)
   window.removeEventListener('mouseover', handleMouseOver)
   document.body.style.cursor = ''
+  if (animationFrame) cancelAnimationFrame(animationFrame)
 })
 </script>
 
@@ -78,7 +86,10 @@ onUnmounted(() => {
   height: 100%;
   pointer-events: none;
   z-index: 99999;
+  visibility: hidden;
 }
+
+.custom-cursor.visible { visibility: visible; }
 
 .cursor-dot,
 .cursor-outline {
@@ -101,7 +112,7 @@ onUnmounted(() => {
   transition: all 0.15s ease-out;
 }
 
-@media (max-width: 768px), (hover: none), (pointer: coarse) {
+@media (max-width: 768px), (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
   .custom-cursor {
     display: none;
   }
