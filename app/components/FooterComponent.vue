@@ -40,6 +40,8 @@
               <li>
                 <NuxtLink to="/#services">Услуги</NuxtLink>
               </li>
+              <li><NuxtLink to="/#cases">Проекты</NuxtLink></li>
+              <li><NuxtLink to="/#contact">Контакты</NuxtLink></li>
           
             </ul>
           </div>
@@ -48,7 +50,7 @@
             <h4>Контакты</h4>
             <ul>
               <li>
-                <a href="mailto:hello@promotion.ru">promotion.w@yandex.ru</a>
+                <a href="mailto:promotion.w@yandex.ru">promotion.w@yandex.ru</a>
               </li>
             </ul>
           </div>
@@ -74,7 +76,7 @@ const currentYear = new Date().getFullYear()
 .footer {
   background: var(--color-bg-secondary);
   border-top: 1px solid var(--color-border);
-  padding: var(--spacing-4xl) 0 var(--spacing-xl);
+  padding: clamp(2.5rem, 5vw, 4rem) 0 var(--spacing-xl);
   position: relative;
   overflow: hidden;
 }
@@ -93,7 +95,7 @@ const currentYear = new Date().getFullYear()
 .footer-container {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 0 clamp(1rem, 3vw, 2rem);
   position: relative;
 }
 
@@ -294,4 +296,6 @@ const currentYear = new Date().getFullYear()
     font-size: 0.75rem;
   }
 }
+.footer-legal { flex-wrap: wrap; justify-content: center; }
+.footer-column a { overflow-wrap: anywhere; }
 </style>

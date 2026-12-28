@@ -1,8 +1,8 @@
 <template>
-  <div class="contact-page">
-    <section id="contact" class="hero">
+  <div id="contact" class="contact-page">
+    <section class="hero">
       <div class="container">
-        <h1 class="contact-hero-title">Заказать <span class="contact-accent">проект</span></h1>
+        <h2 class="contact-hero-title">Заказать <span class="contact-accent">проект</span></h2>
         <p class="contact-hero-subtitle">Свяжитесь с нами — мы всегда рады помочь</p>
       </div>
     </section>
@@ -11,7 +11,7 @@
       <div class="container">
         <div class="contact-grid">
           <div class="contact-info">
-            <h2>Как с нами связаться</h2>
+            <h3>Как с нами связаться</h3>
             <p class="info-text">
               Заполните форму, и мы свяжемся с вами в ближайшее время
             </p>
@@ -42,7 +42,7 @@
 
           <div class="contact-form-wrapper">
             <form class="contact-form" @submit.prevent="submitForm">
-              <h2>Напишите нам</h2>
+              <h3>Напишите нам</h3>
 
               <div class="form-columns">
                 <div class="form-col form-col-contacts">
@@ -219,22 +219,22 @@ const submitForm = async () => {
 
 <style scoped>
 .contact-page {
-  min-height: 100vh;
+  min-width: 0;
 }
 
 .hero {
-  padding: 5rem 0 3rem;
+  padding: 0 0 clamp(1.5rem, 3vw, 2.5rem);
   text-align: left;
 }
 
 .contact-hero-title {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-size: clamp(1.875rem, 3.6vw, 3rem);
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.03em;
   color: #fff;
-  margin: 0 0 24px;
+  margin: 0 0 0.625rem;
 }
 
 .contact-accent {
@@ -252,19 +252,19 @@ const submitForm = async () => {
 }
 
 .contact-content {
-  padding: 0 0 5rem;
+  padding: 0 0 clamp(3.5rem, 6vw, 5.5rem);
 }
 
 .contact-grid {
   display: grid;
-  grid-template-columns: 1fr 1.5fr;
-  gap: 60px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
 }
 
-.contact-info h2,
-.contact-form-wrapper h2 {
+.contact-info > h3,
+.contact-form-wrapper h3 {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  font-size: 1.75rem;
+  font-size: clamp(1.25rem, 2.3vw, 1.5rem);
   font-weight: 800;
   line-height: 1.2;
   letter-spacing: -0.03em;
@@ -276,7 +276,7 @@ const submitForm = async () => {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   font-size: 1rem;
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.6);
+  color: #b8bec6;
   margin-bottom: 36px;
 }
 
@@ -357,7 +357,7 @@ const submitForm = async () => {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: rgba(255, 255, 255, 0.4);
+  color: #a1a1aa;
   margin: 0 0 14px;
 }
 
@@ -409,8 +409,8 @@ const submitForm = async () => {
 
 .form-columns {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 48px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem;
   margin-bottom: 24px;
   align-items: start;
 }
@@ -472,7 +472,7 @@ const submitForm = async () => {
 
 .form-group input::placeholder,
 .form-group textarea::placeholder {
-  color: rgba(255, 255, 255, 0.2);
+  color: #a1a1aa;
 }
 
 /* Service chips */
@@ -526,7 +526,7 @@ const submitForm = async () => {
   align-items: flex-start;
   gap: 10px;
   cursor: none;
-  color: rgba(255, 255, 255, 0.5);
+  color: #b8bec6;
   font-size: 0.85rem;
   line-height: 1.5;
 }
@@ -549,14 +549,14 @@ const submitForm = async () => {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 16px 40px;
-  background: transparent;
+  padding: 0.875rem 1.35rem;
+  background: #00dc82;
   border: 2px solid #00dc82;
-  border-radius: 50px;
+  border-radius: 6px;
   font-size: 1rem;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   font-weight: 700;
-  color: #fff;
+  color: #0a0a0f;
   cursor: none;
   transition: color 0.3s, border-color 0.3s, box-shadow 0.3s, background 0.3s;
   position: relative;
@@ -591,7 +591,7 @@ const submitForm = async () => {
 
 .privacy-note {
   margin-top: 16px;
-  color: rgba(255, 255, 255, 0.35);
+  color: #a1a1aa;
   font-size: 0.8rem;
   line-height: 1.5;
 }
@@ -620,5 +620,24 @@ const submitForm = async () => {
     grid-template-columns: 1fr;
     gap: 32px;
   }
+}
+
+.contact-info, .contact-form-wrapper, .form-col { min-width: 0; }
+.contact-link { overflow-wrap: anywhere; }
+.contact-form-wrapper {
+  background: #15151c;
+  border: 1px solid #292931;
+  padding: clamp(1rem, 3vw, 2rem);
+  border-radius: 14px;
+}
+.service-chip:focus-within { outline: 2px solid #00dc82; outline-offset: 2px; }
+.service-chip { max-width: 100%; overflow-wrap: anywhere; }
+.form-group .checkbox-label { display: flex; }
+@media (max-width: 960px) {
+  .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+}
+@media (max-width: 480px) {
+  .btn-submit { width: 100%; justify-content: center; }
+  .form-columns { gap: 1rem; }
 }
 </style>

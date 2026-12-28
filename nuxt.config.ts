@@ -1,4 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+const baseURL = '/promotion/'
+
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
@@ -18,6 +20,15 @@ export default defineNuxtConfig({
   ssr: true,
   nitro: {
     static: true,
+    hooks: {
+      'prerender:generate'(route) {
+        // Nuxt Fonts can emit root-relative font URLs into inline SSR styles.
+        // GitHub Pages serves this project under baseURL, not the domain root.
+        if (route.fileName?.endsWith('.html') && typeof route.contents === 'string') {
+          route.contents = route.contents.replaceAll('url(/_fonts/', `url(${baseURL}_fonts/`)
+        }
+      }
+    },
     prerender: {
       failOnError: false,
       routes: [
@@ -33,7 +44,7 @@ export default defineNuxtConfig({
     }
   },
   app: {
-    baseURL: '/promotion/',
+    baseURL,
     buildAssetsDir: '/assets/',
     head: {
       title: 'Разработка сайтов и приложений — AppWeb',
@@ -43,7 +54,7 @@ export default defineNuxtConfig({
         { name: 'description', content: 'Сайты и мобильные приложения под ключ: прототип за 5 дней, запуск от 3 недель, поддержка после сдачи.' }
       ],
       link: [
-        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }
+        { rel: 'icon', type: 'image/x-icon', href: `${baseURL}favicon.ico` }
       ]
     }
   }
