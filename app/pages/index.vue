@@ -104,7 +104,7 @@
         </div>
         <div class="services-hooks">
           <div class="service-hook" v-for="service in allServices" :key="service.id">
-            <NuxtLink :to="getServicePath(service)" class="service-hook-link">
+            <article class="service-hook-content">
               <div v-if="service.slug === 'web-development'" class="web-dev-block web-dev-hero">
                 <h3 class="web-dev-hero-title">
                   <span class="web-dev-accent">Веб-разработка</span> —<br/>
@@ -198,9 +198,8 @@
               <p class="service-hook-description">{{ service.description }}</p>
               <div class="service-hook-footer">
                 <span v-if="service.anchor" class="service-anchor">{{ service.anchor }}</span>
-                <span class="service-detail">Подробнее <span aria-hidden="true">→</span></span>
               </div>
-            </NuxtLink>
+            </article>
           </div>
         </div>
         <div class="services-for-whom">
@@ -247,7 +246,7 @@
 </template>
 
 <script setup lang="ts">
-import { services as allServices, getServicePath } from '~/data/services'
+import { services as allServices } from '~/data/services'
 
 const heroImage = useRuntimeConfig().app.baseURL + 'appweb-hero-transparent.webp'
 
@@ -419,7 +418,7 @@ definePageMeta({
 .feature-card p { color: #b8bec6; font-size: 0.9375rem; line-height: 1.6; }
 .services-hooks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .service-hook { min-width: 0; }
-.service-hook-link {
+.service-hook-content {
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -429,9 +428,8 @@ definePageMeta({
   background: #15151c;
   border-radius: 14px;
   color: var(--color-text);
-  transition: border-color 0.2s, background 0.2s;
 }
-.service-hook-link:hover, .service-hook-link:focus-visible { border-color: rgba(0,220,130,0.55); color: var(--color-text); background: #191a20; }
+
 .web-dev-block, .web-dev-hero { min-width: 0; }
 .service-hook .web-dev-hero-title { font-size: clamp(1.375rem, 2.4vw, 1.75rem); line-height: 1.3; letter-spacing: -0.02em; font-weight: 700; margin: 0 0 0.875rem; }
 .service-hook .web-dev-hero-title br { display: none; }
@@ -440,8 +438,6 @@ definePageMeta({
 .service-hook-description { color: #d4d6dd; font-size: 0.9375rem; line-height: 1.6; margin-top: auto; }
 .service-hook-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.625rem; border-top: 1px solid #303038; padding-top: 0.875rem; }
 .service-anchor { color: #00dc82; font-weight: 600; font-size: 0.875rem; }
-.service-detail { font-size: 0.875rem; color: #f5f5f7; font-weight: 600; white-space: nowrap; margin-left: auto; }
-.service-hook-link:hover .service-detail { color: #00dc82; }
 .services-for-whom { margin-top: 2rem; }
 .services-for-whom h3 { font-size: clamp(1.375rem, 2.5vw, 1.75rem); line-height: 1.25; margin-bottom: 0.5rem; }
 .section-footer { margin-top: 1.5rem; }
@@ -473,7 +469,7 @@ definePageMeta({
   .hero-badge { font-size: 0.8125rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .btn-project, .btn-quiet, .feature-card, .service-hook-link { transition: none; }
+  .btn-project, .btn-quiet, .feature-card { transition: none; }
   .btn-project:hover { transform: none; }
 }
 </style>
