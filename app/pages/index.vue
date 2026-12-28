@@ -103,101 +103,15 @@
           <p>Полный спектр цифровых решений</p>
         </div>
         <div class="services-hooks">
-          <div class="service-hook" v-for="service in allServices" :key="service.id">
+          <div class="service-hook" v-for="service in serviceCards" :key="service.id">
             <article class="service-hook-content">
-              <div v-if="service.slug === 'web-development'" class="web-dev-block web-dev-hero">
-                <h3 class="web-dev-hero-title">
-                  <span class="web-dev-accent">Веб-разработка</span> —<br/>
-                  сайты, которые <span class="web-dev-accent">продают</span>.<br/>
-                  Точка.
-                </h3>
-                <p class="web-dev-hero-subtitle">
-                  Проектируем структуру, где нет случайных элементов.<br/>
-                  Идеально на телефонах, планшетах, даже на холодильнике с экраном: будет летать.
-                  <br>
-                  Конверсия в плюс. Скорость загрузки меньше секунды. Заявки идут.
-                </p>
-              </div>
-              <div v-if="service.slug === 'mobile-apps'" class="web-dev-block">
-                <div class="web-dev-hero">
-                  <h3 class="web-dev-hero-title">
-                    <span class="web-dev-accent">Мобильные приложения</span> —<br/>
-                    клиенты, которые <span class="web-dev-accent">возвращаются</span>.<br/>
-                    Сами.
-                  </h3>
-                  <p class="web-dev-hero-subtitle">
-                    Продажи через мобильный сайт низкие: оформлять заказ неудобно, клиенты уходят.<br>
-                    Push вместо СМС, бонусы вместо разовых скидок – приложение само напоминает о вас.<br/>
-                    iOS и Android из одной кодовой базы. Заказ в два тапа – от иконки до оплаты.
-                  </p>
-                </div>
-              </div>
-              <div v-if="service.slug === 'ui-ux-design'" class="web-dev-block">
-                <div class="web-dev-hero web-dev-hero--ui-ux-shift">
-                  <h3 class="web-dev-hero-title">
-                    <span class="web-dev-accent">UI/UX-дизайн</span> —<br/>
-                    интерфейсы, где <span class="web-dev-accent">всё понятно</span>.<br/>
-                    С первого экрана.
-                  </h3>
-                  <p class="web-dev-hero-subtitle">
-                    Клиенты заходят и не понимают, куда нажать – и уходят, так и не оформив заказ?<br/>
-                    Дизайн делали «для красоты», а конверсия ниже плинтуса – кнопку «Купить» никто не находит?<br/>
-                    На телефоне всё съезжает, кнопки крошечные, приходится зумить, как карту метро.                    
-                  </p>
-                </div>
-
-                
-              </div>
-              <div v-if="service.slug === 'seo-marketing'" class="web-dev-block">
-                <div class="web-dev-hero">
-                  <h3 class="web-dev-hero-title">
-                    <span class="web-dev-accent">SEO-маркетинг</span> — трафик, который приходит <span class="web-dev-accent">бесплатно</span>.<br/>
-                    И остаётся.
-                  </h3>
-                  <p class="web-dev-hero-subtitle">
-                    Вы платите за каждый клик в рекламе, а органика стоит на месте – как будто её и нет?<br/>
-                    Конкуренты в ТОПе и получают трафик бесплатно, а ваш сайт прячется на 5-й странице – там его не найдёт даже ваша мама?<br/>
-                    Клиенты ищут ваш товар напрямую, но находят соседа по рынку – и уходят к нему?
-                  </p>
-                </div>
-
-                
-              </div>
-              <div v-if="service.slug === 'technical-support'" class="web-dev-block">
-                <div class="web-dev-hero">
-                  <h3 class="web-dev-hero-title">
-                    <span class="web-dev-accent">Техподдержка</span> —<br/>
-                    это когда сайт работает всегда, <span class="web-dev-accent">когда нужно</span>.<br/>
-                    Без паники.
-                  </h3>
-                  <p class="web-dev-hero-subtitle">
-                    Сайт падает именно в час пик – когда вы запустили рекламу и клиенты готовы покупать?<br/>
-                    Вы узнаёте о проблеме от клиентов, а не от своей команды? «Ваш сайт не работает» – сообщение, которое бьёт по репутации.<br/>
-                    Разработчик отвечает через сутки – или вообще пропал, и вы не знаете, кому звонить?
-                  </p>
-                </div>
-
-                
-              </div>
-              <div v-if="service.slug === 'consulting'" class="web-dev-block">
-                <div class="web-dev-hero">
-                  <h3 class="web-dev-hero-title">
-                    Консалтинг —<br/>
-                    решения на <span class="web-dev-accent">цифрах</span>, а не на догадках.<br/>
-                    Спокойно.
-                  </h3>
-                  <p class="web-dev-hero-subtitle">
-                    Вы тратите на разработку в несколько раз больше, чем планировали – а результат не оправдывает вложений?<br/>
-                    Нанимаете подрядчиков, но каждый тянет в свою сторону, и вы не понимаете, кто за что отвечает?<br/>
-                    Сайт переделывали уже дважды, но до сих пор не уверены, что работает как надо?
-                  </p>
-                </div>
-
-
-              </div>
+              <h3 class="service-card-heading">
+                <span class="service-card-name">{{ service.title }}</span>
+                <span v-if="service.benefit" class="service-card-benefit">{{ service.benefit }}</span>
+              </h3>
               <p class="service-hook-description">{{ service.description }}</p>
-              <div class="service-hook-footer">
-                <span v-if="service.anchor" class="service-anchor">{{ service.anchor }}</span>
+              <div v-if="service.anchor" class="service-hook-footer">
+                <span class="service-anchor">{{ service.anchor }}</span>
               </div>
             </article>
           </div>
@@ -249,6 +163,45 @@
 import { services as allServices } from '~/data/services'
 
 const heroImage = useRuntimeConfig().app.baseURL + 'appweb-hero-transparent.webp'
+
+const homepageCopy: Record<string, { title?: string; benefit: string; description: string; anchor?: string }> = {
+  'web-development': {
+    benefit: 'Сайт, который помогает продавать',
+    description: 'Создаём быстрые сайты, где удобно выбирать, покупать и оставлять заявки. Заявки приходят в Telegram, а правки можно вносить самостоятельно.'
+  },
+  'mobile-apps': {
+    benefit: 'Клиенты возвращаются за покупками',
+    description: 'Разрабатываем приложения для iOS и Android с удобным заказом, оплатой и push-уведомлениями для повторных покупок.',
+    anchor: 'iOS и Android — одна кодовая база'
+  },
+  'ui-ux-design': {
+    title: 'UI/UX-дизайн',
+    benefit: 'От интереса к заказу',
+    description: 'Проектируем интерфейсы, в которых легко найти нужное, оформить заказ и оставить заявку. Проверяем логику на прототипе.'
+  },
+  'seo-marketing': {
+    title: 'SEO-маркетинг',
+    benefit: 'Больше клиентов из поиска',
+    description: 'Оптимизируем сайт для Яндекса и Google, чтобы ваши товары и услуги находили заинтересованные покупатели.',
+    anchor: 'Органический трафик без платы за клики'
+  },
+  'technical-support': {
+    title: 'Техподдержка',
+    benefit: 'Сайт под контролем',
+    description: 'Следим за стабильностью сайта, обновляем его, делаем резервные копии и устраняем неполадки. Вы занимаетесь бизнесом.'
+  },
+  'consulting': {
+    benefit: 'Понятный план вместо догадок',
+    description: 'Анализируем ваши задачи, определяем приоритеты, сроки и бюджет. Вы понимаете, что делать дальше и за что платите.'
+  }
+}
+
+const serviceCards = allServices.map(service => ({
+  benefit: '',
+  ...service,
+  ...homepageCopy[service.slug]
+}))
+
 
 interface Feature {
   id: number
@@ -415,7 +368,7 @@ definePageMeta({
 .feature-icon { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; margin: 0 0 1rem; border-radius: 10px; color: #00dc82; background: rgba(0,220,130,0.09); }
 .feature-icon svg { width: 28px; height: 28px; }
 .feature-card h3 { font-size: 1.125rem; line-height: 1.35; margin-bottom: 0.5rem; font-weight: 700; }
-.feature-card p { color: #b8bec6; font-size: 0.9375rem; line-height: 1.6; }
+.feature-card p { color: #c5c7cf; font-size: 1rem; line-height: 1.6; }
 .services-hooks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .service-hook { min-width: 0; }
 .service-hook-content {
@@ -430,14 +383,41 @@ definePageMeta({
   color: var(--color-text);
 }
 
-.web-dev-block, .web-dev-hero { min-width: 0; }
-.service-hook .web-dev-hero-title { font-size: clamp(1.375rem, 2.4vw, 1.75rem); line-height: 1.3; letter-spacing: -0.02em; font-weight: 700; margin: 0 0 0.875rem; }
-.service-hook .web-dev-hero-title br { display: none; }
-.web-dev-hero-subtitle { color: #babcc5; font-size: 0.9375rem; line-height: 1.65; }
-.service-hook .web-dev-hero-subtitle br { display: block; content: ''; margin-top: 0.35rem; }
-.service-hook-description { color: #d4d6dd; font-size: 0.9375rem; line-height: 1.6; margin-top: auto; }
-.service-hook-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.625rem; border-top: 1px solid #303038; padding-top: 0.875rem; }
-.service-anchor { color: #00dc82; font-weight: 600; font-size: 0.875rem; }
+.service-card-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin: 0;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+}
+.service-card-name {
+  color: #00dc82;
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
+  font-weight: 700;
+}
+.service-card-benefit {
+  color: #f5f5f7;
+  font-size: clamp(1.5rem, 2.7vw, 2rem);
+  font-weight: 700;
+  text-wrap: balance;
+}
+.web-dev-hero-subtitle { color: #babcc5; font-size: 1.0625rem; line-height: 1.6; }
+.service-hook-description {
+  color: #dddfe6;
+  font-size: clamp(1.125rem, 1.6vw, 1.25rem);
+  line-height: 1.6;
+  max-width: 52ch;
+  margin: 0 0 0.25rem;
+}
+.service-hook-footer {
+  display: flex;
+  align-items: center;
+  margin-top: auto;
+  border-top: 1px solid #303038;
+  padding-top: 1rem;
+}
+.service-anchor { color: #00dc82; font-weight: 600; font-size: 1rem; line-height: 1.45; }
 .services-for-whom { margin-top: 2rem; }
 .services-for-whom h3 { font-size: clamp(1.375rem, 2.5vw, 1.75rem); line-height: 1.25; margin-bottom: 0.5rem; }
 .section-footer { margin-top: 1.5rem; }
@@ -447,7 +427,7 @@ definePageMeta({
 .case-card--featured { border-color: rgba(0,220,130,0.5); }
 .case-metric { display: block; color: #00dc82; font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 800; line-height: 1.15; margin-bottom: 0.75rem; overflow-wrap: anywhere; }
 .case-card h3 { font-size: 1.125rem; line-height: 1.35; margin-bottom: 0.5rem; }
-.case-card p { font-size: 0.9375rem; color: #b8bec6; line-height: 1.6; }
+.case-card p { font-size: 1rem; color: #c5c7cf; line-height: 1.6; }
 @media (max-width: 960px) {
   .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
