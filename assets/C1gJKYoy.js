@@ -1,1 +1,0 @@
-import{_ as o}from"./D0tfYM4y.js";import{_ as n,c as s,b as a,w as c,o as r,d as _}from"./Bmn3XFow.js";const i={};function l(d,t){const e=o;return r(),s("div",null,[a(e,{class:"slogan"},{default:c(()=>[...t[0]||(t[0]=[_("поможем перейти в цифровое пространство, найти клиентов и сэкономить на аренде",-1)])]),_:1})])}const p=n(i,[["render",l]]);export{p as default};
